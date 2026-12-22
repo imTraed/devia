@@ -1,0 +1,6 @@
+# Copias, originales y configuración local: no se publican
+.backup-*/
+.originales/
+.claude/
+.netlify/
+Empresas/*.png

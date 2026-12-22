@@ -1,0 +1,6 @@
+/assets/*
+  Cache-Control: public, max-age=604800
+/Empresas/*
+  Cache-Control: public, max-age=604800
+/Videos/*
+  Cache-Control: public, max-age=604800

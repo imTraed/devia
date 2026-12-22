@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- SEO Meta Tags -->
+    <title>devIA | Agencia de Software Inteligente & Soluciones IA</title>
+    <meta name="description" content="En devIA diseñamos, programamos y desplegamos sistemas de Inteligencia Artificial a la medida. Agentes autónomos, fine-tuning de LLMs, búsqueda semántica y desarrollo de software de alta gama." />
+    
+    <link rel="canonical" href="https://itraed.com/devia/" />
+    <meta name="theme-color" content="#080300" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="devIA" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:url" content="https://itraed.com/devia/" />
+    <meta property="og:image" content="https://itraed.com/devia/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="devIA: construimos el futuro con código inteligente" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content="devIA | Agencia de Software Inteligente & Soluciones IA" />
+    <meta property="og:description" content="En devIA diseñamos, programamos y desplegamos sistemas de Inteligencia Artificial a la medida. Agentes autónomos, fine-tuning de LLMs y desarrollo de software premium." />
+    
+    <!-- Fuentes propias (las dos que usa la portada, con prioridad) -->
+    <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <script src="script.js" defer></script>
+</head>
+<body class="splash-complete">
+
+    <!-- Dynamic Mouse Tracking Glowing Blob (Orange/Amber Theme) -->
+    <div id="cursor-blob"></div>
+
+    <!-- Main Container -->
+    <div id="app-container">
+
+        <!-- ========================================== -->
+        <!--     MOBILE HERO LANDING (Hidden on Desktop) -->
+        <!-- ========================================== -->
+        <div class="mobile-hero">
+            <!-- Top Header Bar -->
+            <div class="mobile-header">
+                <a href="#portfolio" class="mobile-header-link" data-panel="portfolio">PORTAFOLIO</a>
+                <img src="assets/devia_logo.webp" width="1024" height="274" alt="devIA" class="mobile-header-logo">
+                <a href="#booking" class="mobile-header-link" data-panel="booking">CONTACTO</a>
+            </div>
+
+            <!-- Geometric Design Element -->
+            <div class="mobile-geo-container">
+                <div class="mobile-geo">
+                    <div class="mobile-geo-rect"></div>
+                    <div class="mobile-geo-circle">
+                        <span class="mobile-geo-text">est 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Statement Text -->
+            <div class="mobile-hero-text">
+                <h1>CONSTRUIMOS<br>EL FUTURO<br>CON CÓDIGO<br>INTELIGENTE</h1>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="mobile-hero-footer">
+                <div class="mobile-footer-col">
+                    <span class="mobile-footer-label">devIA® AGENCIA</span>
+                    <span class="mobile-footer-value">INGENIERÍA DE SOFTWARE</span>
+                </div>
+                <div class="mobile-footer-col mobile-footer-col-right">
+                    <span class="mobile-footer-label">DESDE 2024</span>
+                    <span class="mobile-footer-value">INNOVACIÓN GLOBAL</span>
+                </div>
+            </div>
+
+            <!-- Menu Button -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <div class="mobile-menu-hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="mobile-menu-text">MENÚ</span>
+            </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!--        CENTRAL HUB / NAVIGATION CROSS      -->
+        <!-- ========================================== -->
+        <header class="central-hub">
+            <div class="hub-wrapper">
+                
+                <!-- Central Glow & Interactive Monogram Logo -->
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <img src="assets/devia_logo.webp" width="1024" height="274" alt="devIA Logo" class="hub-logo">
+                    <div class="logo-tagline">// AGENCIA DE IA & SOFTWARE A MEDIDA</div>
+                    <p class="hub-statement">Construimos el futuro con código inteligente</p>
+                </div>
+
+
+                
+                <!-- Multi-Directional Navigation (Aligned in a Cross Layout) -->
+                <nav class="hub-nav">
+                    <a href="#specialties" class="nav-link nav-top" data-panel="specialties">
+                        <span class="nav-arrow">↑</span>
+                        <div class="nav-icon-container">
+                            <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+                                <rect x="9" y="9" width="6" height="6"/>
+                                <line x1="9" y1="1" x2="9" y2="4"/>
+                                <line x1="15" y1="1" x2="15" y2="4"/>
+                                <line x1="9" y1="20" x2="9" y2="23"/>
+                                <line x1="15" y1="20" x2="15" y2="23"/>
+                                <line x1="20" y1="9" x2="23" y2="9"/>
+                                <line x1="20" y1="15" x2="23" y2="15"/>
+                                <line x1="1" y1="9" x2="4" y2="9"/>
+                                <line x1="1" y1="15" x2="4" y2="15"/>
+                            </svg>
+                        </div>
+                        <span class="nav-label">Especialidades</span>
+                        <span class="nav-code">// 01_</span>
+                    </a>
+                    
+                    <a href="#portfolio" class="nav-link nav-right" data-panel="portfolio">
+                        <span class="nav-code">_02 //</span>
+                        <div class="nav-icon-container">
+                            <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="nav-label">Portafolio</span>
+                        <span class="nav-arrow">→</span>
+                    </a>
+                    
+                    <a href="#booking" class="nav-link nav-bottom" data-panel="booking">
+                        <span class="nav-arrow">↓</span>
+                        <div class="nav-icon-container">
+                            <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 17 10 11 4 5"/>
+                                <line x1="12" y1="19" x2="20" y2="19"/>
+                            </svg>
+                        </div>
+                        <span class="nav-label">Contacto</span>
+                        <span class="nav-code">// 03_</span>
+                    </a>
+                    
+                    <a href="#engine" class="nav-link nav-left" data-panel="engine">
+                        <span class="nav-code">_04 //</span>
+                        <div class="nav-icon-container">
+                            <svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <circle cx="12" cy="5" r="2"/>
+                                <circle cx="5" cy="19" r="2"/>
+                                <circle cx="19" cy="19" r="2"/>
+                                <line x1="12" y1="7" x2="12" y2="9"/>
+                                <line x1="6.7" y1="17.3" x2="9.9" y2="14.1"/>
+                                <line x1="17.3" y1="17.3" x2="14.1" y2="14.1"/>
+                            </svg>
+                        </div>
+                        <span class="nav-label">Ingeniería & Liderazgo</span>
+                        <span class="nav-arrow">←</span>
+                    </a>
+                </nav>
+                
+                <!-- Mobile Only Copyright Anchor -->
+                <div class="hub-copyright">// © 2026 devIA. OPERATIONS CORE</div>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!--         SLIDING PANELS CONTAINER           -->
+        <!-- ========================================== -->
+        <main class="panels-container">
+
+            <!-- -------------------------------------- -->
+            <!-- 01. SPECIALTIES PANEL (SLIDES FROM TOP)-->
+            <!-- -------------------------------------- -->
+            <section id="specialties" class="panel panel-top" data-direction="top">
+                <button class="close-btn" aria-label="Cerrar panel">&times;</button>
+                <div class="panel-content">
+                    
+                    <!-- Normal Section 1: Intro & Brands -->
+                    <div class="normal-section">
+                        <span class="panel-index">// 01_ ESPECIALIDADES</span>
+                        <h2>(ESPECIALIDADES)</h2>
+                        <p class="panel-lead">Ingeniería de software de alta gama y flujos de automatización cognitiva diseñados para integrarse en tu operación.</p>
+                        
+                        <!-- Represented Brands Section (Shown First for Maximum Credibility) -->
+                        <div class="brands-section">
+                            <h3 class="brands-title">// EMPRESAS QUE IMPULSAMOS</h3>
+                            <div class="brands-grid">
+                                
+                                <div class="brand-card">
+                                    <div class="brand-logo-wrapper">
+                                        <img loading="lazy" decoding="async" src="Empresas/jym.webp" alt="J&M Logo">
+                                    </div>
+                                    <p class="brand-desc">TECNOLOGÍA EN SEGURIDAD AUTOMOTRIZ, PROGRAMACIÓN DE LLAVES CON CHIP Y SISTEMAS DE ALARMAS</p>
+                                </div>
+
+                                <div class="brand-card">
+                                    <div class="brand-logo-wrapper">
+                                        <img loading="lazy" decoding="async" src="Empresas/naluec.webp" alt="Naluec Logo">
+                                    </div>
+                                    <p class="brand-desc">PRODUCCIÓN Y AGROEXPORTACIÓN DE ALIMENTOS TRADICIONALES ECUATORIANOS CONGELADOS</p>
+                                </div>
+
+                                <div class="brand-card">
+                                    <div class="brand-logo-wrapper">
+                                        <img loading="lazy" decoding="async" src="Empresas/vasfit.webp" alt="Vasfit Logo">
+                                    </div>
+                                    <p class="brand-desc">CENTRO DE ENTRENAMIENTO DE ALTO RENDIMIENTO Y ACONDICIONAMIENTO FÍSICO</p>
+                                </div>
+
+                                <div class="brand-card">
+                                    <div class="brand-logo-wrapper">
+                                        <img loading="lazy" decoding="async" src="Empresas/casano.webp" alt="Casano Logo">
+                                    </div>
+                                    <p class="brand-desc">YOGURT GRIEGO, BOWLS Y SHAKES CON PROTEÍNA, CON MENÚ DIGITAL QR DE GESTIÓN PROPIA</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Normal Section 2: Bento Grid of Services -->
+                    <div class="normal-section">
+                        <h2>(NUCLEO OPERATIVO)</h2>
+                        <p class="panel-lead">Modelos de lenguaje, agentes autónomos y arquitecturas de datos premium diseñados para escalar.</p>
+                        
+                        <div class="bento-grid">
+                            
+                            <div class="bento-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                    </svg>
+                                </div>
+                                <h3>Agentes Autónomos</h3>
+                                <div class="card-expanded-content">
+                                    <p>Desplegamos cerebros de IA que pueden razonar, llamar APIs, tomar decisiones y automatizar la atención a clientes, soporte o ventas 24/7 sin intervención manual.</p>
+                                    <span class="card-tech">Langchain • AutoGPT • CrewAI</span>
+                                </div>
+                                <div class="card-expand-prompt">// EXPANDIR DETALLES</div>
+                            </div>
+                            
+                            <div class="bento-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="9" y1="9" x2="15" y2="9"/>
+                                        <line x1="9" y1="13" x2="15" y2="13"/>
+                                        <line x1="9" y1="17" x2="15" y2="17"/>
+                                        <path d="M5 9h-2M5 13h-2M5 17h-2M19 9h2M19 13h2M19 17h2"/>
+                                    </svg>
+                                </div>
+                                <h3>Fine-Tuning de LLMs</h3>
+                                <div class="card-expanded-content">
+                                    <p>Ajustamos y entrenamos modelos de lenguaje de código abierto exclusivamente con los datos de tu empresa, garantizando respuestas precisas y máxima privacidad.</p>
+                                    <span class="card-tech">Llama 3 • PyTorch • HuggingFace</span>
+                                </div>
+                                <div class="card-expand-prompt">// EXPANDIR DETALLES</div>
+                            </div>
+                            
+                            <div class="bento-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="16 16 20 12 16 8"/>
+                                        <polyline points="8 8 4 12 8 16"/>
+                                        <line x1="14" y1="4" x2="10" y2="20"/>
+                                    </svg>
+                                </div>
+                                <h3>Desarrollo Web Next-Gen</h3>
+                                <div class="card-expanded-content">
+                                    <p>Diseñamos plataformas web ultrarrápidas, paneles de analítica y aplicaciones móviles nativas que integran interfaces de lenguaje natural en tiempo real.</p>
+                                    <span class="card-tech">React • Next.js • FastAPI</span>
+                                </div>
+                                <div class="card-expand-prompt">// EXPANDIR DETALLES</div>
+                            </div>
+                            
+                            <div class="bento-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                        <path d="M3 5v6c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                                        <path d="M3 11v6c0 1.66 4 3 9 3s9-1.34 9-3v-6"/>
+                                        <circle cx="18" cy="18" r="3"/>
+                                        <line x1="20" y1="20" x2="22" y2="22"/>
+                                    </svg>
+                                </div>
+                                <h3>Flujos Semánticos & RAG</h3>
+                                <div class="card-expanded-content">
+                                    <p>Conectamos tus bases de datos con motores de búsqueda vectorial para realizar auditorías, consultas y búsquedas semánticas sobre millones de documentos al instante.</p>
+                                    <span class="card-tech">Pinecone • PostgreSQL • pgvector</span>
+                                </div>
+                                <div class="card-expand-prompt">// EXPANDIR DETALLES</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- -------------------------------------- -->
+            <!-- 02. PORTFOLIO PANEL (SLIDES FROM RIGHT) -->
+            <!-- -------------------------------------- -->
+            <section id="portfolio" class="panel panel-right" data-direction="right">
+                <button class="close-btn" aria-label="Cerrar panel">&times;</button>
+                <div class="panel-content">
+                    <span class="panel-index">_02 // PORTFOLIO</span>
+                    <!-- Mobile title replaces desktop h2 -->
+                    <h2 class="portfolio-title-desktop">Labs &amp; Proyectos</h2>
+                    <h2 class="portfolio-title-mobile">(PORTFOLIO)</h2>
+                    <p class="panel-lead">Una muestra de las arquitecturas cognitivas que hemos diseñado, entrenado y puesto en producción para el mercado global.</p>
+                    
+                    <!-- Portfolio Grid -->
+                    <div class="portfolio-grid">
+                        
+                        <div class="project-card" data-index="01">
+                            <span class="project-num">01</span>
+                            <div class="project-center-icon-wrapper">
+                                <svg viewBox="0 0 24 24" class="project-center-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="11" width="14" height="10" rx="2" ry="2"/>
+                                    <path d="M12 15v3"/>
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                                </svg>
+                            </div>
+                            <div class="project-image-placeholder" style="background: none; overflow: hidden;">
+                                <video preload="none" loop muted playsinline class="project-video" data-poster="Videos/posters/bob-qa.webp">
+                                    <source data-src="Videos/web/bob-qa.mp4" type="video/mp4">
+                                </video>
+                                <div class="project-badge">AI SECURITY</div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Bob-QA Smart Tollgate</h3>
+                                <div class="project-expand-prompt">// EXPANDIR DETALLES</div>
+                                <p>Peaje inteligente asíncrono para código IA que asegura el cumplimiento con la EU AI Act. Analiza, corrige vulnerabilidades e incluye trazabilidad legal inmutable.</p>
+                                <div class="project-tags">
+                                    <span>Python</span>
+                                    <span>SQLite</span>
+                                    <span>IBM Bob</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Bob-QA%20Smart%20Tollgate%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                            <!-- Mobile overlay bar -->
+                            <div class="mobile-project-overlay">
+                                <span class="mobile-project-name">Bob-QA Smart Tollgate</span>
+                                <span class="mobile-detail-text">// pulsa para más detalles</span>
+                            </div>
+                            <!-- Mobile detail expanded panel -->
+                            <div class="mobile-detail-panel">
+                                <h4>Bob-QA Smart Tollgate</h4>
+                                <span class="mobile-detail-badge">AI SECURITY</span>
+                                <p>Peaje inteligente asíncrono para código IA que asegura el cumplimiento con la EU AI Act. Analiza, corrige vulnerabilidades e incluye trazabilidad legal inmutable.</p>
+                                <div class="project-tags">
+                                    <span>Python</span>
+                                    <span>SQLite</span>
+                                    <span>IBM Bob</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Bob-QA%20Smart%20Tollgate%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card" data-index="02">
+                            <span class="project-num">02</span>
+                            <div class="project-center-icon-wrapper">
+                                <svg viewBox="0 0 24 24" class="project-center-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="6" rx="5" ry="2"/>
+                                    <path d="M7 6v5c0 1.1 2.24 2 5 2s5-.9 5-2V6"/>
+                                    <path d="M7 11v5c0 1.1 2.24 2 5 2s5-.9 5-2v-5"/>
+                                    <path d="M21 12a9 9 0 0 0-9-9 9 9 0 0 0-9 9M3 12a9 9 0 0 0 9 9 9 9 0 0 0 9-9"/>
+                                    <polyline points="21 7 21 12 16 12"/>
+                                    <polyline points="3 17 3 12 8 12"/>
+                                </svg>
+                            </div>
+                            <div class="project-image-placeholder" style="background: none; overflow: hidden;">
+                                <video preload="none" loop muted playsinline class="project-video" data-poster="Videos/posters/naluec.webp">
+                                    <source data-src="Videos/web/naluec.mp4" type="video/mp4">
+                                </video>
+                                <div class="project-badge">RPA ENGINE</div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Trackup Autómata</h3>
+                                <div class="project-expand-prompt">// EXPANDIR DETALLES</div>
+                                <p><strong>Ahorra de 5 a 8 horas de trabajo manual al día</strong> y evita contratar personal para esa tarea. Recorre más de 40 módulos financieros, descarga los reportes y los organiza solo: algo que el sistema contable no trae.</p>
+                                <div class="project-tags">
+                                    <span>Python</span>
+                                    <span>Fernet</span>
+                                    <span>PyAutoGUI</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Trackup%20Aut%C3%B3mata%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                            <!-- Mobile overlay bar -->
+                            <div class="mobile-project-overlay">
+                                <span class="mobile-project-name">Trackup Autómata</span>
+                                <span class="mobile-detail-text">// pulsa para más detalles</span>
+                            </div>
+                            <!-- Mobile detail expanded panel -->
+                            <div class="mobile-detail-panel">
+                                <h4>Trackup Autómata</h4>
+                                <span class="mobile-detail-badge">RPA ENGINE</span>
+                                <p><strong>Ahorra de 5 a 8 horas de trabajo manual al día</strong> y evita contratar personal para esa tarea. Recorre más de 40 módulos financieros, descarga los reportes y los organiza solo: algo que el sistema contable no trae.</p>
+                                <div class="project-tags">
+                                    <span>Python</span>
+                                    <span>Fernet</span>
+                                    <span>PyAutoGUI</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Trackup%20Aut%C3%B3mata%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card" data-index="03">
+                            <span class="project-num">03</span>
+                            <div class="project-center-icon-wrapper">
+                                <svg viewBox="0 0 24 24" class="project-center-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                                    <line x1="9" y1="2" x2="9" y2="22"/>
+                                    <line x1="15" y1="2" x2="15" y2="22"/>
+                                    <line x1="4" y1="6" x2="9" y2="6"/>
+                                    <line x1="4" y1="11" x2="9" y2="11"/>
+                                    <line x1="4" y1="16" x2="9" y2="16"/>
+                                    <line x1="15" y1="6" x2="20" y2="6"/>
+                                    <line x1="15" y1="11" x2="20" y2="11"/>
+                                    <line x1="15" y1="16" x2="20" y2="16"/>
+                                </svg>
+                            </div>
+                            <div class="project-image-placeholder" style="background: none; overflow: hidden;">
+                                <video preload="none" loop muted playsinline class="project-video" data-poster="Videos/posters/tobucks.webp">
+                                    <source data-src="Videos/web/tobucks.mp4" type="video/mp4">
+                                </video>
+                                <div class="project-badge">DATA VIZ</div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Tobucks AI Concierge</h3>
+                                <div class="project-expand-prompt">// EXPANDIR DETALLES</div>
+                                <p>Motor de recomendación cinematográfica auto-sustentable impulsado por LLMs (Groq/Llama). Utiliza exploración interactiva de metadatos vía grafos D3.js en tiempo real.</p>
+                                <div class="project-tags">
+                                    <span>Flask</span>
+                                    <span>D3.js</span>
+                                    <span>Llama</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Tobucks%20AI%20Concierge%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                            <!-- Mobile overlay bar -->
+                            <div class="mobile-project-overlay">
+                                <span class="mobile-project-name">Tobucks AI Concierge</span>
+                                <span class="mobile-detail-text">// pulsa para más detalles</span>
+                            </div>
+                            <!-- Mobile detail expanded panel -->
+                            <div class="mobile-detail-panel">
+                                <h4>Tobucks AI Concierge</h4>
+                                <span class="mobile-detail-badge">DATA VIZ</span>
+                                <p>Motor de recomendación cinematográfica auto-sustentable impulsado por LLMs (Groq/Llama). Utiliza exploración interactiva de metadatos vía grafos D3.js en tiempo real.</p>
+                                <div class="project-tags">
+                                    <span>Flask</span>
+                                    <span>D3.js</span>
+                                    <span>Llama</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20Tobucks%20AI%20Concierge%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card" data-index="04">
+                            <span class="project-num">04</span>
+                            <div class="project-center-icon-wrapper">
+                                <svg viewBox="0 0 24 24" class="project-center-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="7" cy="12" r="3"/>
+                                    <path d="M10 12h11M21 12v3m-3-3v2m-3-2v3"/>
+                                </svg>
+                            </div>
+                            <div class="project-image-placeholder" style="background: none; overflow: hidden;">
+                                <video preload="none" loop muted playsinline class="project-video" data-poster="Videos/posters/jym.webp">
+                                    <source data-src="Videos/web/jym.mp4" type="video/mp4">
+                                </video>
+                                <div class="project-badge">CONVERSION</div>
+                            </div>
+                            <div class="project-info">
+                                <h3>JYM Lead Generation</h3>
+                                <div class="project-expand-prompt">// EXPANDIR DETALLES</div>
+                                <p>Portal web de alta conversión para servicios automotrices y seguridad vehicular. Diseñado con arquitectura semántica enfocada en máxima velocidad de carga y retorno.</p>
+                                <div class="project-tags">
+                                    <span>HTML5</span>
+                                    <span>CSS3</span>
+                                    <span>SEO</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20JYM%20Lead%20Generation%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                            <!-- Mobile overlay bar -->
+                            <div class="mobile-project-overlay">
+                                <span class="mobile-project-name">JYM Lead Generation</span>
+                                <span class="mobile-detail-text">// pulsa para más detalles</span>
+                            </div>
+                            <!-- Mobile detail expanded panel -->
+                            <div class="mobile-detail-panel">
+                                <h4>JYM Lead Generation</h4>
+                                <span class="mobile-detail-badge">CONVERSION</span>
+                                <p>Portal web de alta conversión para servicios automotrices y seguridad vehicular. Diseñado con arquitectura semántica enfocada en máxima velocidad de carga y retorno.</p>
+                                <div class="project-tags">
+                                    <span>HTML5</span>
+                                    <span>CSS3</span>
+                                    <span>SEO</span>
+                                </div>
+                                <a class="project-whatsapp" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20proyecto%20JYM%20Lead%20Generation%20en%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20algo%20similar." target="_blank" rel="noopener noreferrer">Quiero algo similar →</a>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Mobile Portfolio Navigation Arrows -->
+                    <div class="portfolio-mobile-nav" id="portfolio-mobile-nav">
+                        <button id="portfolio-prev" class="portfolio-nav-arrow" aria-label="Anterior">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button id="portfolio-next" class="portfolio-nav-arrow" aria-label="Siguiente">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- -------------------------------------- -->
+            <!-- 03. BOOKING PANEL (SLIDES FROM BOTTOM) -->
+            <!-- -------------------------------------- -->
+            <section id="booking" class="panel panel-bottom" data-direction="bottom">
+                <button class="close-btn" aria-label="Cerrar panel">&times;</button>
+                <div class="panel-content contact-direct">
+                    <span class="panel-index">// 03_ CONTACTO</span>
+                    <h2>Hablemos de tu proyecto</h2>
+                    <p class="panel-lead">Cuéntanos qué necesitas para tu negocio. Te ayudamos a dar el siguiente paso con desarrollo web, software a medida o automatización.</p>
+                    <div class="contact-direct-card">
+                        <span class="contact-direct-label">CONTACTO DIRECTO · devIA</span>
+                        <h3>Una conversación para empezar.</h3>
+                        <p>Escríbenos por WhatsApp y cuéntanos tu idea, o el problema que te gustaría resolver.</p>
+                        <a class="contact-whatsapp-btn" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+                            <span>Hablar por WhatsApp</span>
+                        </a>
+                        <p class="contact-direct-note">Se abrirá WhatsApp con un mensaje listo para que lo revises y envíes.</p>
+                        <span class="contact-direct-number">+593 99 633 2723</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- -------------------------------------- -->
+            <!-- 04. ENGINE PANEL (SLIDES FROM LEFT)    -->
+            <!-- -------------------------------------- -->
+            <section id="engine" class="panel panel-left" data-direction="left">
+                <button class="close-btn" aria-label="Cerrar panel">&times;</button>
+                <div class="panel-content">
+                    <span class="panel-index hide-mobile">_04 // INGENIERÍA Y LIDERAZGO</span>
+                    
+                    <div class="about-grid">
+                        <!-- Columna Izquierda: Filosofía -->
+                        <div class="philosophy-text">
+                            <h2>Filosofía // Menos Fricción. Más Margen.</h2>
+                            <p class="panel-lead">La tecnología que no reduce costos o multiplica ingresos es solo una distracción. En DevIA no experimentamos con herramientas de moda; construimos motores de eficiencia corporativa.</p>
+                            <p class="panel-lead">Desarrollamos plataformas web de alto rendimiento y conectamos sus bases de datos con Inteligencia Artificial para un solo propósito: erradicar el trabajo manual. Reemplazamos procesos lentos y propensos al error con infraestructuras automatizadas que operan, analizan y escalan 24/7. Si un proceso tiene lógica, nosotros lo automatizamos.</p>
+                        </div>
+                        
+                        <!-- Columna Derecha: Tarjeta Técnica -->
+                        <div class="team-spotlight">
+                            <h3>Dirección Técnica</h3>
+                            
+                            <div class="founder-card">
+                                <div class="founder-header">
+                                    <div class="founder-meta">
+                                        <div class="founder-meta-row">
+                                            <h4>Joshua Jacome</h4>
+                                            <div class="founder-status-badge">
+                                                <span class="status-dot">●</span> SYSTEM STATUS: ACTIVE
+                                            </div>
+                                        </div>
+                                        <span class="founder-title">Lead Solutions Architect</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="founder-body">
+                                    <p>Las empresas estancadas intentan escalar contratando más personal para tareas repetitivas; las empresas líderes escalan optimizando su infraestructura.</p>
+                                    <p>Como Arquitecto de Soluciones, Joshua no solo escribe código: audita las fugas de capital en su operación y las sella con tecnología. Utilizando lenguajes robustos (Python, C#) y automatización profunda (motores RPA, SQL), diseña sistemas a medida que se integran en el núcleo de su empresa.</p>
+                                    <p>El objetivo no es entregarle un software más, es entregarle operaciones implacables: procesos que antes tomaban días, resueltos en segundos.</p>
+                                </div>
+                                
+                                <div class="founder-footer">
+                                    <div class="founder-tech-tags">
+                                        <span class="tech-badge badge-python"><img loading="lazy" decoding="async" src="assets/icons/python.png" alt="python" class="badge-icon"> PYTHON</span>
+                                        <span class="tech-badge badge-flask"><img loading="lazy" decoding="async" src="assets/icons/flask.png" alt="flask" class="badge-icon" style="filter: brightness(0) invert(1);"> FLASK</span>
+                                        <span class="tech-badge badge-jinja"><svg viewBox="0 0 24 24" class="badge-icon" style="color: #ff4500; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> JINJA2</span>
+                                        <span class="tech-badge badge-networkx"><svg viewBox="0 0 24 24" class="badge-icon" style="color: #3182bd; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> NETWORKX</span>
+                                        <span class="tech-badge badge-sql"><img loading="lazy" decoding="async" src="assets/icons/sql.png" alt="sql" class="badge-icon"> SQL</span>
+                                        <span class="tech-badge badge-html5"><img loading="lazy" decoding="async" src="assets/icons/html5.png" alt="html5" class="badge-icon"> HTML5</span>
+                                        <span class="tech-badge badge-css3"><img loading="lazy" decoding="async" src="assets/icons/css3.png" alt="css3" class="badge-icon"> CSS3</span>
+                                        <span class="tech-badge badge-js"><img loading="lazy" decoding="async" src="assets/icons/js.png" alt="js" class="badge-icon"> JAVASCRIPT</span>
+                                        <span class="tech-badge badge-git"><img loading="lazy" decoding="async" src="assets/icons/git.png" alt="git" class="badge-icon"> GIT</span>
+                                        <span class="tech-badge badge-github"><img loading="lazy" decoding="async" src="assets/icons/github.png" alt="github" class="badge-icon"> GITHUB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile FAQ Layout for Engineering -->
+                    <div class="faq-section">
+                        <h2 class="faq-main-title">(INGENIERÍA Y<br>LIDERAZGO)</h2>
+                        
+                        <div class="faq-container">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span class="faq-num">01</span>
+                                    <span>¿Cuál es nuestra filosofía de desarrollo?</span>
+                                    <span class="faq-icon">↓</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>La tecnología que no reduce costos o multiplica ingresos es solo una distracción. En DevIA no experimentamos con herramientas de moda; construimos motores de eficiencia corporativa.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span class="faq-num">02</span>
+                                    <span>¿Qué tipo de plataformas construimos?</span>
+                                    <span class="faq-icon">↓</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Desarrollamos plataformas web de alto rendimiento y las conectamos con Inteligencia Artificial. Reemplazamos procesos lentos y propensos al error con infraestructuras que operan, analizan y escalan 24/7.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span class="faq-num">03</span>
+                                    <span>¿Quién dirige la arquitectura técnica?</span>
+                                    <span class="faq-icon">↓</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p><strong>Joshua Jacome, Lead Solutions Architect.</strong> Audita las fugas de capital en su operación y las sella con tecnología, diseñando sistemas a medida usando lenguajes robustos y automatización profunda.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span class="faq-num">04</span>
+                                    <span>¿Cuál es el objetivo final de integrar IA?</span>
+                                    <span class="faq-icon">↓</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>El objetivo no es entregar un software más, es entregar operaciones implacables: procesos que antes tomaban días, resueltos en segundos. Las empresas líderes escalan optimizando su infraestructura.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lets-work-container">
+                            <h2 class="lets-work-title">
+                                LET'S WORK<br>
+                                TOGETHER
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <!-- Mobile Bottom Sheet Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Mobile Bottom Sheet Navigation -->
+    <div class="mobile-bottom-sheet" id="mobile-bottom-sheet">
+        <div class="mobile-sheet-handle"></div>
+        <nav class="mobile-sheet-nav">
+            <a href="#specialties" class="mobile-sheet-link" data-panel="specialties">
+                <span class="mobile-sheet-num">01</span>
+                <span class="mobile-sheet-label">ESPECIALIDADES</span>
+            </a>
+            <a href="#portfolio" class="mobile-sheet-link" data-panel="portfolio">
+                <span class="mobile-sheet-num">02</span>
+                <span class="mobile-sheet-label">PORTAFOLIO</span>
+            </a>
+            <a href="#booking" class="mobile-sheet-link" data-panel="booking">
+                <span class="mobile-sheet-num">03</span>
+                <span class="mobile-sheet-label">CONTACTO</span>
+            </a>
+            <a href="#engine" class="mobile-sheet-link" data-panel="engine">
+                <span class="mobile-sheet-num">04</span>
+                <span class="mobile-sheet-label">INGENIERÍA & LIDERAZGO</span>
+            </a>
+        </nav>
+    </div>
+
+</body>
+</html>
