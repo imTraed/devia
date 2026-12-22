@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
             portfolioVideos.forEach(showPoster);
         }
 
-        if (targetPanel.id === 'specialties' && window.innerWidth > 768) {
+        if (targetPanel.id === 'specialties') {
             document.querySelectorAll('.spec-shot video').forEach(showPoster);
             setTimeout(playSpecialty, 550); // Once the panel is in place
         }
@@ -268,11 +268,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const specialtyRows = Array.from(document.querySelectorAll('#specialties .bento-card'));
     const specialtyShots = Array.from(document.querySelectorAll('.spec-shot'));
 
-    // Each specialty shows the video of a real project (not loaded on phones)
+    // Each specialty shows the video of a real project
     function playSpecialty() {
         specialtyShots.forEach(shot => {
             const video = shot.querySelector('video');
-            if (window.innerWidth > 768 && shot.classList.contains('show')) playPortfolioVideo(video);
+            if (shot.classList.contains('show')) playPortfolioVideo(video);
             else video.pause();
         });
     }
@@ -284,7 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
             specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === index));
             playSpecialty();
         };
-        ['pointerenter', 'focus', 'click'].forEach(type => row.addEventListener(type, open));
+        ['focus', 'click'].forEach(type => row.addEventListener(type, open));
+        // Only the mouse opens on hover: a finger may just be starting a swipe
+        row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
     });
 
     /* ==========================================
