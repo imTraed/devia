@@ -303,6 +303,35 @@
                             </div>
                             
                         </div>
+                        <!-- Desktop: a real project for each specialty -->
+                        <div class="spec-stage">
+                            <a class="spec-shot show" href="#portfolio">
+                                <video style="object-position: left top" preload="none" loop muted playsinline tabindex="-1" data-poster="Videos/posters/trackup-robot.webp">
+                                    <source data-src="Videos/web/trackup-robot.mp4" type="video/mp4">
+                                </video>
+                                <span class="spec-caption"><span><strong>Trackup</strong> Un robot que descarga los reportes de Naluec</span><span class="spec-more">Ver en Labs →</span></span>
+                            </a>
+                            <a class="spec-shot" href="#portfolio">
+                                <video preload="none" loop muted playsinline tabindex="-1" data-poster="Videos/posters/bob-qa.webp">
+                                    <source data-src="Videos/web/bob-qa.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+                                    <source data-src="Videos/web/bob-qa.mp4" type="video/mp4">
+                                </video>
+                                <span class="spec-caption"><span><strong>Bob-QA</strong> Revisión de código generado por IA</span><span class="spec-more">Ver en Labs →</span></span>
+                            </a>
+                            <a class="spec-shot" href="#portfolio">
+                                <video preload="none" loop muted playsinline tabindex="-1" data-poster="Videos/posters/casano.webp">
+                                    <source data-src="Videos/web/casano.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+                                    <source data-src="Videos/web/casano.mp4" type="video/mp4">
+                                </video>
+                                <span class="spec-caption"><span><strong>Casano</strong> Menú digital que el dueño edita solo</span><span class="spec-more">Ver en Labs →</span></span>
+                            </a>
+                            <a class="spec-shot" href="#portfolio">
+                                <video preload="none" loop muted playsinline tabindex="-1" data-poster="Videos/posters/tobucks.webp">
+                                    <source data-src="Videos/web/tobucks.mp4" type="video/mp4">
+                                </video>
+                                <span class="spec-caption"><span><strong>Tobucks</strong> Recomendador de películas con IA</span><span class="spec-more">Ver en Labs →</span></span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -709,20 +738,38 @@
             <!-- -------------------------------------- -->
             <section id="booking" class="panel panel-bottom" data-direction="bottom">
                 <button class="close-btn" aria-label="Cerrar panel">&times;</button>
-                <div class="panel-content contact-direct">
-                    <span class="panel-index">// 03_ CONTACTO</span>
-                    <h2>Hablemos de tu proyecto</h2>
-                    <p class="panel-lead">Cuéntanos qué necesitas para tu negocio. Te ayudamos a dar el siguiente paso con desarrollo web, software a medida o automatización.</p>
-                    <div class="contact-direct-card">
-                        <span class="contact-direct-label">CONTACTO DIRECTO · devIA</span>
-                        <h3>Una conversación para empezar.</h3>
-                        <p>Escríbenos por WhatsApp y cuéntanos tu idea, o el problema que te gustaría resolver.</p>
-                        <a class="contact-whatsapp-btn" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
-                            <span>Hablar por WhatsApp</span>
-                        </a>
-                        <p class="contact-direct-note">Se abrirá WhatsApp con un mensaje listo para que lo revises y envíes.</p>
-                        <span class="contact-direct-number">+593 99 633 2723</span>
+                <div class="panel-content quote">
+                    <div class="quote-intro">
+                        <span class="panel-index">// 03_ CONTACTO</span>
+                        <h2>Hablemos de tu proyecto</h2>
+                        <p class="panel-lead">Marca lo que necesitas y te dejamos el mensaje escrito. Solo tienes que enviarlo.</p>
+                        <div class="quote-preview" aria-hidden="true">
+                            <span class="quote-preview-label">Tu mensaje</span>
+                            <p id="quote-message">Hola, vi el portafolio de devIA y me gustaría conversar sobre un proyecto.</p>
+                        </div>
+                    </div>
+
+                    <div class="quote-form">
+                        <fieldset>
+                            <legend>¿Qué necesitas?</legend>
+                            <div class="quote-chips">
+                                <label class="quote-chip"><input type="checkbox" value="una página web"><span>Página web</span></label>
+                                <label class="quote-chip"><input type="checkbox" value="un menú digital QR"><span>Menú digital QR</span></label>
+                                <label class="quote-chip"><input type="checkbox" value="automatizar tareas"><span>Automatizar tareas</span></label>
+                                <label class="quote-chip"><input type="checkbox" value="inteligencia artificial"><span>Inteligencia artificial</span></label>
+                                <label class="quote-chip"><input type="checkbox" value="una app o sistema a medida"><span>App o sistema a medida</span></label>
+                                <label class="quote-chip"><input type="checkbox" value="una recomendación, aún no sé qué necesito"><span>Aún no lo sé</span></label>
+                            </div>
+                        </fieldset>
+                        <label class="quote-label" for="quote-text">Cuéntanos un poco más <span>(opcional)</span></label>
+                        <textarea id="quote-text" rows="3" maxlength="400" placeholder="Por ejemplo: tengo un restaurante y quiero que mis clientes vean la carta desde el móvil."></textarea>
+                        <div class="quote-send">
+                            <a class="quote-btn" id="quote-btn" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+                                <span>Enviar por WhatsApp</span>
+                            </a>
+                            <a class="quote-phone" href="tel:+593996332723">+593 99 633 2723</a>
+                        </div>
                     </div>
                 </div>
             </section>

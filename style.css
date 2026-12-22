@@ -1095,73 +1095,16 @@ body.splash-complete #app-container {
     overflow: hidden;
 }
 
-.contact-direct {
-    max-width: 900px;
-}
 
-.contact-direct-card {
-    margin-top: 2rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border: 1px solid rgba(255, 106, 0, 0.25);
-    border-radius: 16px;
-    background: rgba(20, 9, 2, 0.45);
-}
 
-.contact-direct-label, .contact-direct-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent-orange);
-}
 
-.contact-direct-card h3 {
-    margin: 1rem 0;
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: var(--text-bright);
-}
 
-.contact-direct-card p {
-    color: var(--text-muted);
-    line-height: 1.7;
-}
 
-.contact-whatsapp-btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 1.75rem 0 1rem;
-    padding: 1rem 1.5rem;
-    min-height: 48px;
-    border: 1px solid var(--accent-orange);
-    border-radius: 8px;
-    background: var(--accent-orange);
-    color: #080300;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 700;
-    text-decoration: none;
-    text-align: center;
-    transition: box-shadow 0.2s ease;
-}
 
-.contact-whatsapp-btn:hover {
-    box-shadow: 0 0 24px rgba(255, 106, 0, 0.3);
-}
 
-.contact-whatsapp-btn:focus-visible {
-    outline: 2px solid var(--text-bright);
-    outline-offset: 4px;
-}
 
-.contact-direct-card .contact-direct-note {
-    font-size: 0.85rem;
-    margin-bottom: 0.75rem;
-}
 
 @media (max-width: 768px) {
-    .contact-whatsapp-btn {
-        width: 100%;
-    }
 }
 
 /* ==========================================================================
@@ -1743,14 +1686,6 @@ body.splash-complete #app-container {
     }
     #booking::-webkit-scrollbar {
         display: none; /* Hide scrollbars for Chrome/Safari */
-    }
-    #booking h2 {
-        font-size: 2.2rem;
-        margin-bottom: 0.5rem;
-    }
-    #booking .panel-lead {
-        font-size: 1.05rem;
-        margin-bottom: 0.8rem;
     }
 
     /* 04. INGENIERÍA Y LIDERAZGO Panel Desktop Overrides (Single Viewport layout) */
@@ -2840,306 +2775,6 @@ body.splash-complete #app-container {
 }
 
 /* ==========================================================================
-   ESPECIALIDADES ON A SINGLE SCREEN (tablet and desktop)
-   Left: who we are and clients. Right: the four specialties, one always open
-   ========================================================================== */
-@media (min-width: 769px) {
-    #specialties {
-        scroll-snap-type: none;
-    }
-    #specialties > .panel-content {
-        max-width: none;
-        min-height: 100%;
-        box-sizing: border-box;
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        column-gap: clamp(2.5rem, 6vw, 6.5rem);
-        padding: clamp(4.4rem, 11vh, 7rem) max(6%, (100% - 1400px) / 2) clamp(1.5rem, 6vh, 4rem);
-    }
-    #specialties .normal-section {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
-    #specialties .panel-index {
-        margin-bottom: 1rem;
-    }
-    #specialties h2 {
-        font-size: clamp(2.2rem, 3.7vw, 3.6rem);
-        line-height: 1.05;
-        margin-bottom: 1rem;
-    }
-    #specialties .panel-lead {
-        font-size: 1.05rem;
-        line-height: 1.6;
-        max-width: 46ch;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Clients */
-    #specialties .brands-section {
-        margin-top: auto;
-    }
-    #specialties .brands-title {
-        font-size: 0.75rem;
-        margin-bottom: 0.9rem;
-    }
-    #specialties .brands-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0;
-        border-top: 1px solid rgba(255, 106, 0, 0.2);
-    }
-    #specialties .brand-card {
-        align-items: flex-start;
-        justify-content: flex-start;
-        min-height: 0;
-        padding: clamp(0.9rem, 2.4vh, 1.5rem) 1.5rem clamp(0.9rem, 2.4vh, 1.5rem) 0;
-        background: none;
-        border: 0;
-        border-radius: 0;
-        border-bottom: 1px solid rgba(255, 106, 0, 0.2);
-    }
-    #specialties .brand-card:nth-child(even) {
-        padding-left: 1.5rem;
-        padding-right: 0;
-        border-left: 1px solid rgba(255, 106, 0, 0.2);
-    }
-    #specialties .brand-card::before {
-        display: none;
-    }
-    #specialties .brand-card:hover {
-        transform: none;
-        box-shadow: none;
-    }
-    #specialties .brand-logo-wrapper {
-        height: 44px;
-        justify-content: flex-start;
-        margin-bottom: 0.7rem;
-    }
-    #specialties .brand-logo-wrapper img {
-        opacity: 0.85;
-    }
-    #specialties .brand-desc {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.8rem;
-        font-weight: 400;
-        line-height: 1.45;
-        letter-spacing: 0;
-        text-align: left;
-        max-width: none;
-    }
-
-    /* Specialties */
-    #specialties .normal-section + .normal-section h2 {
-        font-size: 1.35rem;
-        letter-spacing: -0.01em;
-        margin-bottom: 0.4rem;
-    }
-    #specialties .normal-section + .normal-section .panel-lead {
-        font-size: 0.95rem;
-        max-width: none;
-        margin-bottom: 1.2rem;
-    }
-    #specialties .bento-grid {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        border-top: 1px solid rgba(255, 106, 0, 0.2);
-    }
-    #specialties .bento-card {
-        flex: 1 0 auto;
-        height: auto;
-        display: grid;
-        grid-template-columns: 52px minmax(0, 1fr) 24px;
-        grid-template-rows: auto 0fr;
-        align-content: center;
-        align-items: center;
-        column-gap: 1.4rem;
-        padding: clamp(0.7rem, 1.9vh, 1.3rem) 1.4rem;
-        background: none;
-        border: 0;
-        border-radius: 0;
-        border-bottom: 1px solid rgba(255, 106, 0, 0.2);
-        transition: flex-grow 0.4s cubic-bezier(0.25, 1, 0.3, 1),
-                    grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.3, 1),
-                    background-color 0.3s ease;
-    }
-    #specialties .bento-card:hover {
-        transform: none;
-        box-shadow: none;
-    }
-    #specialties .bento-card::before {
-        display: none;
-    }
-    #specialties .bento-card:focus-visible {
-        outline: 2px solid var(--accent-orange);
-        outline-offset: -2px;
-    }
-    #specialties .bento-card.open {
-        flex-grow: 0.5;
-        grid-template-rows: auto 1fr;
-        background: rgba(255, 106, 0, 0.07);
-    }
-    #specialties .card-icon,
-    #specialties .bento-card:hover .card-icon {
-        width: 52px;
-        height: 52px;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgba(255, 106, 0, 0.3);
-        border-radius: 10px;
-        color: var(--accent-orange);
-        transform: none;
-        filter: none;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    #specialties .card-icon svg {
-        width: 26px;
-        height: 26px;
-    }
-    #specialties .bento-card.open .card-icon {
-        background: var(--accent-orange);
-        color: var(--bg-obsidian);
-    }
-    #specialties .bento-card h3 {
-        font-size: clamp(1.3rem, 2vw, 1.9rem);
-        line-height: 1.2;
-        margin: 0;
-        transition: color 0.3s ease;
-    }
-    #specialties .bento-card.open h3 {
-        color: var(--accent-orange);
-    }
-    /* Plus sign that becomes a minus */
-    #specialties .bento-card::after {
-        content: '';
-        grid-column: 3;
-        grid-row: 1;
-        width: 18px;
-        height: 18px;
-        justify-self: end;
-        background: linear-gradient(var(--accent-orange), var(--accent-orange)) center / 100% 2px no-repeat,
-                    linear-gradient(var(--accent-orange), var(--accent-orange)) center / 2px 100% no-repeat;
-        transition: background-size 0.3s ease;
-    }
-    #specialties .bento-card.open::after {
-        background-size: 100% 2px, 2px 0;
-    }
-    #specialties .card-expanded-content,
-    #specialties .bento-card:hover .card-expanded-content {
-        grid-column: 2 / -1;
-        grid-row: 2;
-        align-self: start;
-        min-height: 0;
-        max-height: none;
-        height: 100%;
-        overflow: hidden;
-        margin: 0;
-        opacity: 0;
-        transform: none;
-        transition: opacity 0.25s ease;
-    }
-    #specialties .bento-card.open .card-expanded-content {
-        opacity: 1;
-        transition: opacity 0.35s ease 0.1s;
-    }
-    #specialties .bento-card p {
-        font-size: 1rem;
-        line-height: 1.6;
-        max-width: 62ch;
-        margin: 0;
-        padding: 0.6rem 0 0.8rem;
-    }
-    #specialties .card-tech {
-        display: block;
-        font-size: 0.8rem;
-        opacity: 1;
-    }
-    #specialties .card-expand-prompt {
-        display: none;
-    }
-}
-
-/* Low screens */
-@media (min-width: 1025px) and (max-height: 700px) {
-    #specialties h2 {
-        font-size: 2.3rem;
-        margin-bottom: 0.6rem;
-    }
-    #specialties .panel-index {
-        margin-bottom: 0.6rem;
-    }
-    #specialties .panel-lead {
-        font-size: 0.95rem;
-        margin-bottom: 1rem;
-    }
-    #specialties .brand-logo-wrapper {
-        height: 34px;
-        margin-bottom: 0.5rem;
-    }
-    #specialties .brand-desc {
-        font-size: 0.75rem;
-        line-height: 1.35;
-    }
-    #specialties .card-icon,
-    #specialties .bento-card:hover .card-icon {
-        width: 42px;
-        height: 42px;
-    }
-    #specialties .bento-card {
-        grid-template-columns: 42px minmax(0, 1fr) 24px;
-    }
-    #specialties .bento-card p {
-        font-size: 0.9rem;
-        line-height: 1.5;
-        padding: 0.4rem 0 0.5rem;
-    }
-}
-
-/* Tablets: one block above the other */
-@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
-    #specialties > .panel-content {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
-        row-gap: 1.8rem;
-        padding-top: 3rem;
-        padding-bottom: 1.5rem;
-    }
-    #specialties .brand-card {
-        padding-top: 0.8rem;
-        padding-bottom: 0.8rem;
-    }
-    #specialties .bento-card {
-        padding-top: 0.7rem;
-        padding-bottom: 0.7rem;
-    }
-}
-
-/* Small upright tablets */
-@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) and (max-height: 1140px) {
-    #specialties > .panel-content {
-        row-gap: 1.2rem;
-        padding-top: 2rem;
-        padding-bottom: 1rem;
-    }
-    #specialties .panel-lead {
-        max-width: none;
-        margin-bottom: 1rem;
-    }
-    #specialties .card-icon,
-    #specialties .bento-card:hover .card-icon {
-        width: 42px;
-        height: 42px;
-    }
-    #specialties .bento-card {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-    }
-}
-
-/* ==========================================================================
    INGENIERÍA Y LIDERAZGO (tablet and desktop; phones use the questions list)
    Same structure as Especialidades: left the idea, right the detail
    ========================================================================== */
@@ -3422,15 +3057,6 @@ body.splash-complete #app-container {
         color: var(--accent-orange);
     }
     /* Contact fits on one screen */
-    #booking h2 {
-        margin-bottom: 0.6rem;
-    }
-    #booking .panel-lead {
-        margin-bottom: 1rem;
-    }
-    #booking .contact-direct-card {
-        margin-top: 1rem;
-    }
 }
 
 /* For people who ask their device for less motion */
@@ -3523,36 +3149,560 @@ body.splash-complete #app-container {
     .lets-work-container {
         gap: 0.4rem;
     }
-    #booking h2 {
-        font-size: 1.7rem;
-    }
-    #booking .panel-index {
-        margin-bottom: 0.5rem;
-    }
-    #booking .panel-lead,
-    #booking .contact-direct-card p {
-        font-size: 0.9rem;
-        line-height: 1.45;
-    }
-    #booking .contact-direct-card {
-        margin-top: 0.6rem;
-        padding: 1rem 1.2rem;
-    }
-    #booking .contact-direct-card h3 {
-        margin: 0.4rem 0;
-        font-size: 1.2rem;
-    }
-    #booking .contact-whatsapp-btn {
-        margin: 0.8rem 0 0.5rem;
-    }
-    #booking .contact-direct-note {
-        display: none;
-    }
 }
 
 @media (max-width: 768px) {
     #booking {
         padding-top: 2.5rem !important;
         padding-bottom: 1rem !important;
+    }
+}
+
+/* ==========================================================================
+   ESPECIALIDADES (tablet and desktop): list on the left, a real project
+   playing on the right, clients below. All on one screen
+   ========================================================================== */
+.spec-stage {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    #specialties {
+        scroll-snap-type: none;
+    }
+    #specialties > .panel-content {
+        max-width: none;
+        height: 100%;
+        min-height: 560px;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 9fr) minmax(0, 14fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        column-gap: clamp(2rem, 4.4vw, 5rem);
+        row-gap: clamp(1rem, 3.4vh, 2.4rem);
+        padding: clamp(4rem, 9.5vh, 6.5rem) max(6%, (100% - 1400px) / 2) clamp(1rem, 4vh, 3rem);
+    }
+    /* Both blocks share one grid */
+    #specialties .normal-section {
+        display: contents;
+    }
+    #specialties .panel-index,
+    #specialties .normal-section + .normal-section > h2,
+    #specialties .normal-section + .normal-section > .panel-lead {
+        display: none;
+    }
+    #specialties h2 {
+        grid-area: 1 / 1;
+        align-self: end;
+        margin: 0;
+        font-size: clamp(2.2rem, 3.7vw, 3.6rem);
+        line-height: 1;
+    }
+    #specialties .panel-lead {
+        grid-area: 1 / 2;
+        align-self: end;
+        margin: 0;
+        max-width: 62ch;
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    /* List */
+    #specialties .bento-grid {
+        grid-area: 2 / 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0;
+        min-height: 0;
+    }
+    #specialties .bento-card,
+    #specialties .bento-card:hover {
+        flex: 0 0 auto;
+        height: auto;
+        display: grid;
+        grid-template-rows: auto 0fr;
+        padding: 0.3rem 0 0.3rem 1.4rem;
+        overflow: visible;
+        background: none;
+        border: 0;
+        border-left: 3px solid rgba(255, 106, 0, 0.18);
+        border-radius: 0;
+        box-shadow: none;
+        transform: none;
+        transition: grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.3, 1), border-color 0.3s ease;
+    }
+    #specialties .bento-card.open {
+        grid-template-rows: auto 1fr;
+        border-color: var(--accent-orange);
+    }
+    #specialties .bento-card::before,
+    #specialties .card-icon,
+    #specialties .card-expand-prompt {
+        display: none;
+    }
+    #specialties .bento-card:focus-visible {
+        outline: 2px solid var(--accent-orange);
+        outline-offset: 4px;
+    }
+    #specialties .bento-card h3 {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.15vw, 2.15rem);
+        line-height: 1.2;
+        color: var(--text-muted);
+        transition: color 0.3s ease;
+    }
+    #specialties .bento-card:hover h3,
+    #specialties .bento-card.open h3 {
+        color: var(--text-bright);
+    }
+    #specialties .card-expanded-content,
+    #specialties .bento-card:hover .card-expanded-content {
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: none;
+        transition: opacity 0.2s ease;
+    }
+    #specialties .bento-card.open .card-expanded-content {
+        opacity: 1;
+        transition: opacity 0.35s ease 0.1s;
+    }
+    #specialties .bento-card p {
+        max-width: 52ch;
+        margin: 0;
+        padding: 0.6rem 0;
+        font-size: 0.98rem;
+        line-height: 1.55;
+    }
+    #specialties .card-tech {
+        display: block;
+        font-size: 0.78rem;
+        opacity: 1;
+    }
+
+    /* Stage */
+    .spec-stage {
+        grid-area: 2 / 2;
+        position: relative;
+        display: block;
+        min-height: 0;
+    }
+    .spec-shot {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #120801;
+        box-shadow: 0 0 0 1px rgba(255, 106, 0, 0.3), 0 24px 70px rgba(255, 106, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.985);
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.25, 1, 0.3, 1), visibility 0s linear 0.35s;
+    }
+    .spec-shot.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+    }
+    .spec-shot video {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        object-fit: cover;
+        object-position: top;
+    }
+    .spec-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.2rem;
+        font-size: 0.92rem;
+        line-height: 1.35;
+        color: var(--text-muted);
+    }
+    .spec-caption strong {
+        margin-right: 0.45rem;
+        font-weight: 600;
+        color: var(--text-bright);
+    }
+    .spec-more {
+        flex-shrink: 0;
+        color: var(--accent-orange);
+    }
+    .spec-shot:hover .spec-more {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    /* Clients */
+    #specialties .brands-section {
+        grid-area: 3 / 1 / 4 / 3;
+        margin: 0;
+        padding-top: clamp(0.8rem, 2.4vh, 1.5rem);
+        border-top: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    #specialties .brands-title {
+        display: none;
+    }
+    #specialties .brands-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1rem, 2.4vw, 2.4rem);
+    }
+    #specialties .brand-card,
+    #specialties .brand-card:hover {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+        min-height: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        transform: none;
+    }
+    #specialties .brand-card::before {
+        display: none;
+    }
+    #specialties .brand-logo-wrapper {
+        flex: 0 0 84px;
+        width: 84px;
+        height: 46px;
+        margin: 0;
+    }
+    #specialties .brand-logo-wrapper img {
+        max-width: 100%;
+        opacity: 0.9;
+    }
+    #specialties .brand-desc {
+        max-width: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 0;
+        text-align: left;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1180px) {
+    #specialties .brand-card,
+    #specialties .brand-card:hover {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+    #specialties .brand-logo-wrapper {
+        flex-basis: auto;
+        justify-content: flex-start;
+        height: 38px;
+    }
+}
+
+/* Low screens */
+@media (min-width: 769px) and (max-height: 700px) {
+    #specialties .panel-lead {
+        font-size: 0.92rem;
+    }
+    #specialties .bento-card p {
+        padding: 0.35rem 0;
+        font-size: 0.86rem;
+        line-height: 1.45;
+    }
+    #specialties .bento-card h3 {
+        font-size: 1.3rem;
+    }
+    .spec-caption {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Upright tablets: video first, list below */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+    #specialties > .panel-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+        row-gap: 1.4rem;
+        padding-top: 3rem;
+    }
+    #specialties .panel-lead {
+        grid-area: 2 / 1;
+    }
+    .spec-stage {
+        grid-area: 3 / 1;
+    }
+    #specialties .bento-grid {
+        grid-area: 4 / 1;
+        min-height: 330px;
+    }
+    #specialties .brands-section {
+        grid-area: 5 / 1;
+    }
+}
+
+/* ==========================================================================
+   CONTACTO: the visitor picks what they need and the message writes itself
+   ========================================================================== */
+.quote fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.quote legend,
+.quote-label {
+    display: block;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-bright);
+}
+.quote-label span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+.quote-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+.quote-chip {
+    position: relative;
+    cursor: pointer;
+}
+.quote-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.quote-chip span {
+    display: block;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid rgba(255, 106, 0, 0.4);
+    border-radius: 99px;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--text-bright);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.quote-chip:hover span {
+    border-color: var(--accent-orange);
+}
+.quote-chip input:checked + span {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: var(--bg-obsidian);
+}
+.quote-chip input:focus-visible + span {
+    outline: 2px solid var(--text-bright);
+    outline-offset: 3px;
+}
+#quote-text {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(255, 106, 0, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 106, 0, 0.05);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-bright);
+    resize: none;
+}
+#quote-text::placeholder {
+    color: #94877f;
+    opacity: 1;
+}
+#quote-text:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+}
+.quote-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.8rem;
+}
+.quote-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.05rem 1.8rem;
+    border-radius: 12px;
+    background: var(--accent-orange);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--bg-obsidian);
+    transition: background-color 0.2s ease;
+}
+.quote-btn:hover {
+    background: #ff8126;
+}
+.quote-btn:focus-visible {
+    outline: 2px solid var(--text-bright);
+    outline-offset: 4px;
+}
+.quote-phone {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+.quote-phone:hover {
+    color: var(--accent-orange);
+}
+
+@media (min-width: 769px) {
+    #booking {
+        display: block;
+        min-height: 0;
+        padding: 0;
+    }
+    #booking .quote {
+        max-width: none;
+        min-height: 100%;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-content: center;
+        column-gap: clamp(2.5rem, 7vw, 7.5rem);
+        padding: clamp(4rem, 9.5vh, 6.5rem) max(6%, (100% - 1400px) / 2) clamp(1.5rem, 6vh, 4rem);
+    }
+    .quote-intro,
+    .quote-form {
+        display: flex;
+        flex-direction: column;
+    }
+    #booking h2 {
+        margin-bottom: 1.2rem;
+        font-size: clamp(2.6rem, 5vw, 5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+    #booking .panel-lead {
+        max-width: 40ch;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+        line-height: 1.55;
+    }
+    /* Chat bubble */
+    .quote-preview {
+        align-self: flex-start;
+        max-width: 30rem;
+        margin-top: auto;
+        padding: 1.1rem 1.3rem;
+        border-radius: 18px 18px 18px 4px;
+        background: rgba(255, 106, 0, 0.13);
+    }
+    .quote-preview-label {
+        font-size: 0.8rem;
+        color: var(--accent-orange);
+    }
+    .quote-preview p {
+        margin: 0.35rem 0 0;
+        max-height: 7.5em;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--text-bright);
+    }
+    .quote-label {
+        margin: clamp(1.3rem, 4vh, 2.4rem) 0 1rem;
+    }
+    #quote-text {
+        min-height: 7rem;
+    }
+    .quote-send {
+        margin-top: clamp(1.2rem, 3.4vh, 2rem);
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+    #booking .quote {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .quote-preview {
+        display: none;
+    }
+    #booking .panel-index {
+        margin-bottom: 0.7rem;
+    }
+    #booking h2 {
+        margin-bottom: 0.6rem;
+        font-size: 2.3rem;
+        line-height: 1.05;
+    }
+    #booking .panel-lead {
+        margin-bottom: 1.4rem;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .quote legend,
+    .quote-label {
+        font-size: 1.15rem;
+    }
+    .quote-chips {
+        gap: 0.5rem;
+        margin-top: 0.7rem;
+    }
+    .quote-chip span {
+        padding: 0.65rem 0.95rem;
+        font-size: 0.92rem;
+    }
+    .quote-label {
+        margin: 1.3rem 0 0.6rem;
+    }
+    .quote-send {
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-top: 1.1rem;
+    }
+    .quote-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+    #booking .panel-index,
+    #booking .panel-lead {
+        display: none;
+    }
+    #booking h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.9rem;
+    }
+    .quote-chip span {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.86rem;
+    }
+    #quote-text {
+        padding: 0.7rem 0.9rem;
+    }
+    .quote-label {
+        margin: 0.9rem 0 0.4rem;
+    }
+    .quote-btn {
+        padding: 0.85rem 1.2rem;
     }
 }

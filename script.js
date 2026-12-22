@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openPanel = (targetPanel) => {
         pausePortfolioVideos();
+        document.querySelectorAll('.spec-shot video').forEach(video => video.pause());
         panels.forEach(p => p.classList.remove('active'));
         targetPanel.classList.add('active');
         targetPanel.scrollTop = 0;
@@ -45,6 +46,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // (on mobile, page by page: see showMobilePortfolioPage)
         if (targetPanel.id === 'portfolio' && window.innerWidth > 768) {
             portfolioVideos.forEach(showPoster);
+        }
+
+        if (targetPanel.id === 'specialties' && window.innerWidth > 768) {
+            document.querySelectorAll('.spec-shot video').forEach(showPoster);
+            setTimeout(playSpecialty, 550); // Once the panel is in place
         }
 
         if (logoContainer) logoContainer.style.opacity = '0.05';
@@ -105,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Pause all portfolio videos
-        document.querySelectorAll('#portfolio .project-video').forEach(v => {
+        document.querySelectorAll('#portfolio .project-video, .spec-shot video').forEach(v => {
             v.pause();
             v.currentTime = 0;
         });
@@ -259,11 +265,48 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================
        7. SPECIALTIES LIST (desktop: one row is always open)
        ========================================== */
-    const specialtyRows = document.querySelectorAll('#specialties .bento-card');
-    specialtyRows.forEach(row => {
-        const open = () => specialtyRows.forEach(other => other.classList.toggle('open', other === row));
+    const specialtyRows = Array.from(document.querySelectorAll('#specialties .bento-card'));
+    const specialtyShots = Array.from(document.querySelectorAll('.spec-shot'));
+
+    // Each specialty shows the video of a real project (not loaded on phones)
+    function playSpecialty() {
+        specialtyShots.forEach(shot => {
+            const video = shot.querySelector('video');
+            if (window.innerWidth > 768 && shot.classList.contains('show')) playPortfolioVideo(video);
+            else video.pause();
+        });
+    }
+
+    specialtyRows.forEach((row, index) => {
+        const open = () => {
+            if (row.classList.contains('open')) return;
+            specialtyRows.forEach(other => other.classList.toggle('open', other === row));
+            specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === index));
+            playSpecialty();
+        };
         ['pointerenter', 'focus', 'click'].forEach(type => row.addEventListener(type, open));
     });
+
+    /* ==========================================
+       7B. CONTACT (writes the WhatsApp message from the chosen options)
+       ========================================== */
+    const quoteText = document.getElementById('quote-text');
+    const quoteOptions = Array.from(document.querySelectorAll('.quote-chip input'));
+
+    function updateQuote() {
+        const chosen = quoteOptions.filter(option => option.checked).map(option => option.value);
+        const detail = quoteText.value.trim();
+        let message = 'Hola, vi el portafolio de devIA';
+        if (chosen.length) message += `. Me interesa: ${new Intl.ListFormat('es').format(chosen)}.`;
+        else message += detail ? '.' : ' y me gustaría conversar sobre un proyecto.';
+        if (detail) message += ` ${detail}`;
+        document.getElementById('quote-message').textContent = message;
+        document.getElementById('quote-btn').href = `https://wa.me/593996332723?text=${encodeURIComponent(message)}`;
+    }
+
+    quoteOptions.forEach(option => option.addEventListener('change', updateQuote));
+    quoteText.addEventListener('input', updateQuote);
+    updateQuote(); // Browsers may restore what was typed before a reload
 
     /* ==========================================
        8. PORTFOLIO CONTROLLER (Hover Play/Pause & Mobile Expand Toggle)
@@ -504,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
 
         panel.addEventListener('touchend', (e) => {
-            if (window.innerWidth <= 768) {
+            if (window.innerWidth <= 768 && !e.target.closest('textarea')) {
                 const touchEndY = e.changedTouches[0].clientY;
                 const touchEndX = e.changedTouches[0].clientX;
                 const deltaY = touchStartY - touchEndY; // Positive means swiping UP (finger moves up)
