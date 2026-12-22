@@ -472,13 +472,20 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
     const faqItems = document.querySelectorAll('.faq-item');
     faqItems.forEach(item => {
-        item.addEventListener('click', () => {
-            // Toggle current
-            item.classList.toggle('active');
-            // Close others
+        const question = item.querySelector('.faq-question');
+        const toggle = () => {
+            const willOpen = !item.classList.contains('active');
             faqItems.forEach(other => {
-                if (other !== item) other.classList.remove('active');
+                const open = other === item && willOpen;
+                other.classList.toggle('active', open);
+                other.querySelector('.faq-question').setAttribute('aria-expanded', open);
             });
+        };
+        question.addEventListener('click', toggle);
+        question.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            toggle();
         });
     });
 
