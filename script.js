@@ -294,19 +294,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const portfolio = document.getElementById('portfolio');
         const connection = navigator.connection || {};
         if (!portfolio.classList.contains('active') || connection.saveData || /2g/.test(connection.effectiveType || '')) return;
-        // Only the rows on screen; scrolling down warms up the next ones
-        const next = portfolioVideos.find(video => {
-            const { top, bottom } = video.closest('.project-card').getBoundingClientRect();
-            return top < window.innerHeight && bottom > 0 && video.querySelector('source[data-src]');
-        });
+        const next = portfolioVideos.find(video => video.querySelector('source[data-src]'));
         if (!next) return;
         next.addEventListener('canplay', warmUpVideos, { once: true });
         loadVideo(next);
     }
-
-    document.getElementById('portfolio').addEventListener('scrollend', () => {
-        if (window.innerWidth > 768) warmUpVideos();
-    });
 
     function playPortfolioVideo(video) {
         if (document.hidden || !video.closest('.panel').classList.contains('active')) return;

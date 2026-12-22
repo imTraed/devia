@@ -783,7 +783,7 @@ body.splash-complete #app-container {
     gap: 2.5rem;
 }
 
-/* Rows only exist on desktop; elsewhere the cards flow straight into the grid */
+/* Two rows from 769px up; on phones the cards flow straight into the grid */
 .portfolio-row {
     display: contents;
 }
@@ -1898,7 +1898,7 @@ body.splash-complete #app-container {
         padding: 3rem 6%;
         display: flex;
         flex-direction: column;
-        justify-content: safe center; /* Taller than the screen: scroll from the top */
+        justify-content: center;
         min-height: 100vh;
         box-sizing: border-box;
         scrollbar-width: none; /* Hide scrollbars for Firefox */
@@ -2933,5 +2933,207 @@ body.splash-complete #app-container {
     /* Short phones: the detail scrolls instead of being cut */
     .project-card.mobile-detail-open .mobile-detail-panel {
         overflow-y: auto;
+    }
+}
+
+/* ==========================================================================
+   LABS & PROYECTOS ON A SINGLE SCREEN (never needs scrolling)
+   The open card's row grows and the other one shrinks, inside a fixed height
+   ========================================================================== */
+@media (min-width: 769px) {
+    #portfolio {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        padding: clamp(1.2rem, 4vh, 3rem) 6%;
+        box-sizing: border-box;
+    }
+    #portfolio .panel-content {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    #portfolio .panel-content > :not(.portfolio-grid) {
+        flex-shrink: 0;
+    }
+    #portfolio .portfolio-grid {
+        flex: 1;
+        min-height: 330px;
+        max-height: 860px;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.8rem, 2vh, 1.5rem);
+    }
+    #portfolio .portfolio-row {
+        flex: 1 1 0;
+        min-height: 0;
+        height: auto;
+        display: flex;
+        gap: clamp(0.8rem, 1.6vw, 1.5rem);
+        transition: flex-grow 0.45s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+    #portfolio .portfolio-row:hover,
+    #portfolio .portfolio-row:has(.expanded) {
+        flex-grow: 2;
+    }
+    #portfolio .project-card {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+    }
+    #portfolio .project-card:hover,
+    #portfolio .project-card.expanded {
+        flex-grow: 4.5;
+        height: 100%;
+    }
+}
+
+/* Tablets: the video goes above the text */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #portfolio .project-info h3 {
+        font-size: 1.1rem;
+    }
+    #portfolio .project-info {
+        padding: 1rem;
+    }
+}
+
+/* Low screens: tighter header and cards */
+@media (min-width: 769px) and (max-height: 760px) {
+    #portfolio .panel-index,
+    #portfolio .panel-lead {
+        margin-bottom: 0.5rem;
+    }
+    #portfolio .portfolio-row:hover,
+    #portfolio .portfolio-row:has(.expanded) {
+        flex-grow: 3;
+    }
+    #portfolio .project-num {
+        font-size: 2.2rem;
+        top: 0.8rem;
+        left: 1.2rem;
+    }
+    #portfolio .project-center-icon-wrapper {
+        width: 48px;
+        height: 48px;
+        top: 38%;
+    }
+    #portfolio .project-info {
+        padding: 1rem 1.2rem;
+    }
+    #portfolio .project-info h3 {
+        font-size: 1.15rem;
+    }
+    #portfolio .project-card:hover .project-info,
+    #portfolio .project-card.expanded .project-info {
+        padding: 1rem 1.3rem;
+    }
+    #portfolio .project-card:hover .project-info p,
+    #portfolio .project-card.expanded .project-info p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin: 0.4rem 0 0.6rem;
+    }
+    #portfolio .project-card:hover .project-tags,
+    #portfolio .project-card.expanded .project-tags {
+        margin-top: 0;
+    }
+    #portfolio .project-card:hover .project-whatsapp,
+    #portfolio .project-card.expanded .project-whatsapp {
+        margin-top: 0.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #portfolio {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        box-sizing: border-box;
+        padding-bottom: 1rem !important;
+    }
+    #portfolio .panel-content {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    #portfolio .portfolio-grid {
+        flex: 1;
+        min-height: 0;
+    }
+    #portfolio .project-card,
+    #portfolio .project-card:hover {
+        flex: 1 1 0;
+        height: auto !important;
+        min-height: 0 !important;
+        transition: flex-grow 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+    /* The open one takes most of the room, so its text fits */
+    #portfolio .project-card.mobile-detail-open {
+        flex-grow: 3;
+    }
+    #portfolio .portfolio-mobile-nav {
+        flex-shrink: 0;
+        padding: 0.8rem 0 0;
+    }
+}
+
+/* Landscape tablets: text and video side by side, there is no height to stack them */
+@media (min-width: 769px) and (max-width: 1024px) and (max-height: 860px) {
+    #portfolio .project-card:hover .project-info,
+    #portfolio .project-card.expanded .project-info {
+        width: 54%;
+        height: 100%;
+        top: 0;
+        border-top: 0;
+    }
+    #portfolio .project-card:hover .project-image-placeholder,
+    #portfolio .project-card.expanded .project-image-placeholder {
+        width: 46%;
+        left: 54%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 768px) and (max-height: 700px) {
+    #portfolio .mobile-detail-panel p {
+        font-size: 0.78rem;
+        line-height: 1.4;
+        margin: 0.3rem 0 0.6rem;
+    }
+    .project-card.mobile-detail-open .mobile-detail-panel {
+        padding: 1rem;
+    }
+}
+
+/* Closed cards: the hidden tags must not push the name up against the icon */
+@media (min-width: 769px) {
+    #portfolio .project-card:not(:hover):not(.expanded) .project-tags {
+        height: 0;
+        overflow: hidden;
+    }
+}
+
+/* Low screens: the shrunken row only has room for the names */
+@media (min-width: 769px) and (max-height: 860px) {
+    #portfolio .portfolio-grid:hover .portfolio-row:not(:hover) .project-num,
+    #portfolio .portfolio-grid:has(.expanded) .portfolio-row:not(:has(.expanded)) .project-num {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-card.mobile-detail-open .mobile-detail-panel {
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6) !important; /* Readable over light videos */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: safe flex-end;
     }
 }
