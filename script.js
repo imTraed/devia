@@ -42,13 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('panel-open'); // Pauses the background animations
 
         // Posters are only requested once the portfolio is actually opened
-        if (targetPanel.id === 'portfolio') {
-            portfolioVideos.forEach(video => {
-                if (video.dataset.poster) {
-                    video.poster = video.dataset.poster;
-                    video.removeAttribute('data-poster');
-                }
-            });
+        // (on mobile, page by page: see showMobilePortfolioPage)
+        if (targetPanel.id === 'portfolio' && window.innerWidth > 768) {
+            portfolioVideos.forEach(showPoster);
         }
 
         if (logoContainer) logoContainer.style.opacity = '0.05';
@@ -275,6 +271,12 @@ document.addEventListener('DOMContentLoaded', () => {
         portfolioVideos.forEach(video => video.pause());
     }
 
+    function showPoster(video) {
+        if (!video.dataset.poster) return;
+        video.poster = video.dataset.poster;
+        video.removeAttribute('data-poster');
+    }
+
     function loadVideo(video) {
         const sources = video.querySelectorAll('source[data-src]');
         if (!sources.length) return false;
@@ -292,11 +294,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const portfolio = document.getElementById('portfolio');
         const connection = navigator.connection || {};
         if (!portfolio.classList.contains('active') || connection.saveData || /2g/.test(connection.effectiveType || '')) return;
-        const next = portfolioVideos.find(video => video.querySelector('source[data-src]'));
+        // Only the rows on screen; scrolling down warms up the next ones
+        const next = portfolioVideos.find(video => {
+            const { top, bottom } = video.closest('.project-card').getBoundingClientRect();
+            return top < window.innerHeight && bottom > 0 && video.querySelector('source[data-src]');
+        });
         if (!next) return;
         next.addEventListener('canplay', warmUpVideos, { once: true });
         loadVideo(next);
     }
+
+    document.getElementById('portfolio').addEventListener('scrollend', () => {
+        if (window.innerWidth > 768) warmUpVideos();
+    });
 
     function playPortfolioVideo(video) {
         if (document.hidden || !video.closest('.panel').classList.contains('active')) return;
@@ -386,6 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.removeProperty('display');
                 const video = card.querySelector('.project-video');
                 if (video) {
+                    if (portfolioOpen) showPoster(video);
                     video.style.removeProperty('opacity');
                     video.style.removeProperty('filter');
                 }
@@ -411,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.classList.remove('mobile-detail-open');
                 // Auto-play video
                 if (video) {
+                    showPoster(video);
                     video.style.opacity = '1';
                     video.style.filter = 'brightness(0.6)';
                     const p = playPortfolioVideo(video);
