@@ -56,7 +56,7 @@
     
     /* Global Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --transition-panel: transform 0.85s cubic-bezier(0.25, 1, 0.35, 1);
+    --transition-panel: transform 0.5s cubic-bezier(0.25, 1, 0.35, 1);
 }
 
 /* ==========================================================================
@@ -138,12 +138,16 @@ a {
     pointer-events: none;
 }
 
-/* The background is covered while a panel is open: stop animating it.
-   Same for the content of panels that are off-screen. */
+/* The background is covered while a panel is open: stop animating it. */
 body.panel-open #cursor-blob,
-body.panel-open .logo-glow,
-.panel:not(.active) * {
+body.panel-open .logo-glow {
     animation-play-state: paused;
+}
+
+/* Skip layout, paint and image loading of the panels that are off-screen.
+   Only while closed: containment would clip the cards' glow. */
+.panel:not(.active) .panel-content {
+    content-visibility: auto;
 }
 
 @keyframes rotate-blob {
@@ -391,7 +395,7 @@ body.splash-complete #app-container {
     visibility: hidden; /* Hide completely from layout search/tap targeting */
     overflow-y: auto;
     padding: 5rem 6% 3rem 6%;
-    transition: var(--transition-panel), visibility 0s linear 0.85s; /* Delay visibility hidden until transition finishes */
+    transition: var(--transition-panel), visibility 0s linear 0.5s; /* Delay visibility hidden until transition finishes */
 }
 
 /* Panel directions off-screen styling */
@@ -789,8 +793,8 @@ body.splash-complete #app-container {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    transition: flex 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                height 0.65s cubic-bezier(0.25, 1, 0.3, 1),
+    transition: flex 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                height 0.45s cubic-bezier(0.25, 1, 0.3, 1),
                 border-color 0.3s ease,
                 box-shadow 0.3s ease;
     cursor: pointer;
@@ -819,10 +823,10 @@ body.splash-complete #app-container {
     z-index: 1;
     pointer-events: none;
     transition: opacity 0.5s ease,
-                width 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                height 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                left 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                top 0.65s cubic-bezier(0.25, 1, 0.3, 1);
+                width 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                height 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                left 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                top 0.45s cubic-bezier(0.25, 1, 0.3, 1);
 }
 
 .project-video {
@@ -836,7 +840,7 @@ body.splash-complete #app-container {
     z-index: 0;
     pointer-events: none;
     filter: grayscale(1) brightness(0.5);
-    transition: opacity 0.7s ease, filter 0.7s ease;
+    transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
 .project-image-placeholder::after {
@@ -846,7 +850,8 @@ body.splash-complete #app-container {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to top, rgba(8, 3, 0, 0.96) 0%, rgba(8, 3, 0, 0.45) 60%, rgba(8, 3, 0, 0.1) 100%);
+    /* Pre-rendered gradient (0.96 > 0.45 > 0.1): drawing it live froze the first opening */
+    background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAYAAAByPhyYAAAALklEQVR42mPgYGaQYmJgYGBEJRiwiDGSp46KRg2UulEvUMuiUQMGgwGjwQRTAgDbIgL+1il8yAAAAABJRU5ErkJggg==') 0 0 / 100% 100% no-repeat;
     z-index: 2;
     transition: opacity 0.5s ease;
 }
@@ -887,13 +892,13 @@ body.splash-complete #app-container {
     background-color: transparent;
     border-right: 1px solid transparent;
     border-top: 1px solid transparent;
-    transition: width 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                height 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                left 0.65s cubic-bezier(0.25, 1, 0.3, 1),
-                top 0.65s cubic-bezier(0.25, 1, 0.3, 1),
+    transition: width 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                height 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                left 0.45s cubic-bezier(0.25, 1, 0.3, 1),
+                top 0.45s cubic-bezier(0.25, 1, 0.3, 1),
                 background-color 0.5s ease,
                 border-color 0.5s ease,
-                padding 0.65s cubic-bezier(0.25, 1, 0.3, 1);
+                padding 0.45s cubic-bezier(0.25, 1, 0.3, 1);
 }
 
 .project-info h3 {
@@ -2316,7 +2321,7 @@ body.splash-complete #app-container {
         border-radius: 26px 26px 0 0;
         z-index: 8500;
         transform: translateY(100%);
-        transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
         padding: 0.8rem 1.8rem 3rem;
         box-sizing: border-box;
     }
@@ -2387,28 +2392,28 @@ body.splash-complete #app-container {
     /* ---- ENTRANCE ANIMATIONS ---- */
     .mobile-hero .mobile-header {
         opacity: 0;
-        animation: mhFadeIn 0.6s ease 0.1s forwards;
+        animation: mhFadeIn 0.35s ease 0s forwards;
     }
 
     .mobile-hero .mobile-geo-container {
         opacity: 0;
-        animation: mhFadeScaleIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards;
+        animation: mhFadeScaleIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.05s forwards;
     }
 
     .mobile-hero .mobile-hero-text {
         opacity: 0;
         transform: translateY(20px);
-        animation: mhSlideUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
+        animation: mhSlideUp 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.1s forwards;
     }
 
     .mobile-hero .mobile-hero-footer {
         opacity: 0;
-        animation: mhFadeIn 0.6s ease 0.6s forwards;
+        animation: mhFadeIn 0.35s ease 0.2s forwards;
     }
 
     .mobile-hero .mobile-menu-btn {
         opacity: 0;
-        animation: mhFadeIn 0.5s ease 0.7s forwards;
+        animation: mhFadeIn 0.35s ease 0.2s forwards;
     }
 
     @keyframes mhFadeIn {

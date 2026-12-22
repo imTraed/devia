@@ -61,9 +61,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Portfolio mobile: auto-play visible videos when portfolio panel opens
         if (targetPanel.id === 'portfolio' && window.innerWidth <= 768) {
-            setTimeout(() => {
-                if (targetPanel.classList.contains('active') && !document.hidden) initMobilePortfolio();
-            }, 350);
+            if (!document.hidden) initMobilePortfolio();
+        } else if (targetPanel.id === 'portfolio') {
+            // Desktop: buffer the videos once the panel is in place, so hovering plays at once
+            setTimeout(warmUpVideos, 550);
         }
     };
 
@@ -142,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 requestClose();
                 btn.classList.remove('animate-close');
-            }, 300); // Delay closing by 300ms to allow animation to play
+            }, 60); // Just enough for the button to react; it keeps spinning while the panel leaves
         });
     });
 
@@ -205,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetPanel) {
                 setTimeout(() => {
                     openPanel(targetPanel);
-                }, 300); // Delay to let the bottom sheet close smoothly first
+                }, 60); // The panel slides in while the sheet leaves
             }
         });
     });
@@ -274,14 +275,32 @@ document.addEventListener('DOMContentLoaded', () => {
         portfolioVideos.forEach(video => video.pause());
     }
 
-    function playPortfolioVideo(video) {
-        if (document.hidden || !video.closest('.panel').classList.contains('active')) return;
-        const source = video.querySelector('source[data-src]');
-        if (source) {
+    function loadVideo(video) {
+        const sources = video.querySelectorAll('source[data-src]');
+        if (!sources.length) return false;
+        sources.forEach(source => {
             source.src = source.dataset.src;
             source.removeAttribute('data-src');
-            video.load();
-        }
+        });
+        video.preload = 'auto';
+        video.load();
+        return true;
+    }
+
+    // One at a time, so the videos do not compete for the connection
+    function warmUpVideos() {
+        const portfolio = document.getElementById('portfolio');
+        const connection = navigator.connection || {};
+        if (!portfolio.classList.contains('active') || connection.saveData || /2g/.test(connection.effectiveType || '')) return;
+        const next = portfolioVideos.find(video => video.querySelector('source[data-src]'));
+        if (!next) return;
+        next.addEventListener('canplay', warmUpVideos, { once: true });
+        loadVideo(next);
+    }
+
+    function playPortfolioVideo(video) {
+        if (document.hidden || !video.closest('.panel').classList.contains('active')) return;
+        loadVideo(video);
         const playback = video.play();
         if (playback) playback.catch(() => {});
     }
@@ -481,6 +500,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         }, { passive: true });
+    });
+
+    // Once the home page is ready, fetch what the panels need so they open complete
+    window.addEventListener('load', () => {
+        const warmUp = () => {
+            if (document.fonts) document.fonts.load('400 1em Inter');
+            document.querySelectorAll('.panel img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(warmUp, { timeout: 1500 });
+        else setTimeout(warmUp, 600);
     });
 
     // Direct links such as /#portfolio
