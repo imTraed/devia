@@ -277,17 +277,64 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const specialtyPanel = document.getElementById('specialties');
+    const specialtyTabs = document.querySelector('.spec-tabs');
+    const specialtyButtons = Array.from(specialtyTabs.querySelectorAll('button'));
+
+    function showSpecialty(index) {
+        const current = specialtyRows.findIndex(row => row.classList.contains('open'));
+        if (index === current) return;
+        const next = (index + specialtyRows.length) % specialtyRows.length;
+        specialtyPanel.style.setProperty('--spec-dir', index > current ? 1 : -1);
+        specialtyRows.forEach((row, i) => row.classList.toggle('open', i === next));
+        specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === next));
+        specialtyButtons.forEach((button, i) => {
+            if (i === next) button.setAttribute('aria-current', 'true');
+            else button.removeAttribute('aria-current');
+        });
+        playSpecialty();
+    }
+
     specialtyRows.forEach((row, index) => {
-        const open = () => {
-            if (row.classList.contains('open')) return;
-            specialtyRows.forEach(other => other.classList.toggle('open', other === row));
-            specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === index));
-            playSpecialty();
-        };
+        const open = () => showSpecialty(index);
         ['focus', 'click'].forEach(type => row.addEventListener(type, open));
         // Only the mouse opens on hover: a finger may just be starting a swipe
         row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
     });
+
+    // Phones: it advances when the bar is full, until the visitor takes over
+    specialtyTabs.addEventListener('animationend', () => {
+        showSpecialty(specialtyRows.findIndex(row => row.classList.contains('open')) + 1);
+    });
+    specialtyButtons.forEach((button, index) => button.addEventListener('click', () => {
+        specialtyTabs.classList.remove('auto');
+        showSpecialty(index);
+    }));
+
+    // Phones: swiping up or left goes to the next one, down or right to the previous one
+    let swipeStart = null;
+    specialtyPanel.addEventListener('touchstart', e => {
+        swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        specialtyPanel.classList.add('holding'); // The bar waits while the finger is down
+    }, { passive: true });
+    specialtyPanel.addEventListener('touchcancel', () => {
+        swipeStart = null;
+        specialtyPanel.classList.remove('holding');
+    });
+    specialtyPanel.addEventListener('touchend', e => {
+        specialtyPanel.classList.remove('holding');
+        if (!swipeStart || window.innerWidth > 768) return;
+        const x = swipeStart.x - e.changedTouches[0].clientX;
+        const y = swipeStart.y - e.changedTouches[0].clientY;
+        swipeStart = null;
+        const vertical = Math.abs(y) > Math.abs(x);
+        if (Math.max(Math.abs(x), Math.abs(y)) < 40) return;
+        // Very low screens do scroll: leave the vertical gesture alone there
+        if (vertical && specialtyPanel.scrollHeight > specialtyPanel.clientHeight + 2) return;
+        specialtyTabs.classList.remove('auto');
+        const current = specialtyRows.findIndex(row => row.classList.contains('open'));
+        showSpecialty(current + ((vertical ? y : x) > 0 ? 1 : -1));
+    }, { passive: true });
 
     /* ==========================================
        7B. CONTACT (writes the WhatsApp message from the chosen options)
@@ -538,6 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
        9. SWIPE-UP TO CLOSE PANELS (Mobile Gesture Navigation)
        ========================================== */
     panels.forEach(panel => {
+        if (panel.id === 'specialties') return; // There, swiping changes the service
         let touchStartY = 0;
         let touchStartX = 0;
 
