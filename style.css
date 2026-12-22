@@ -1710,20 +1710,14 @@ body.splash-complete #app-container {
         display: none;
     }
     .mobile-hero,
-    .mobile-overlay,
-    .mobile-bottom-sheet {
-        display: none !important;
     }
-}
 
 /* ==========================================================================
    MOBILE HERO LANDING PAGE (TWICE-Inspired Geometric Layout)
    ========================================================================== */
 
 /* Hidden by default — shown only inside mobile media query */
-.mobile-hero,
-.mobile-overlay,
-.mobile-bottom-sheet {
+.mobile-hero {
     display: none;
 }
 
@@ -1764,26 +1758,8 @@ body.splash-complete #app-container {
         flex-shrink: 0;
     }
 
-    .mobile-header-link {
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.68rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        color: var(--text-bright);
-        text-decoration: none;
-        opacity: 0.8;
-        pointer-events: auto;
-        -webkit-tap-highlight-color: transparent !important;
-        user-select: none;
-        transition: opacity 0.3s ease, color 0.3s ease;
-    }
-
-    .mobile-header-link:active {
-        color: var(--accent-orange);
-        opacity: 1;
-    }
-
+    
+    
     .mobile-header-logo {
         height: 30px;
         width: auto;
@@ -1861,193 +1837,32 @@ body.splash-complete #app-container {
     }
 
     /* ---- FOOTER INFO (2 Columns) ---- */
-    .mobile-hero-footer {
-        display: flex;
-        justify-content: space-between;
-        padding: 1.2rem 0 0.8rem;
-        margin-top: 1.2rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
-        flex-shrink: 0;
-    }
-
-    .mobile-footer-col {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-    }
-
-    .mobile-footer-col-right {
-        text-align: right;
-    }
-
-    .mobile-footer-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.58rem;
-        font-weight: 400;
-        color: var(--text-muted);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.55;
-    }
-
-    .mobile-footer-value {
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.65rem;
-        font-weight: 700;
-        color: var(--text-bright);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
-
+    
+    
+    
+    
+    
     /* ---- MENU BUTTON ---- */
-    .mobile-menu-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        align-self: center;
-        margin: 0.6rem auto 2.2rem;
-        padding: 0.65rem 2rem;
-        background: transparent;
-        border: 1.5px solid var(--accent-orange);
-        border-radius: 50px;
-        color: var(--text-bright);
-        cursor: pointer;
-        flex-shrink: 0;
-        -webkit-tap-highlight-color: transparent !important;
-        -webkit-touch-callout: none !important;
-        user-select: none;
-        transition: all 0.3s ease;
-    }
-
-    .mobile-menu-btn:active {
-        background: rgba(255, 106, 0, 0.12);
-        border-color: var(--accent-orange);
-    }
-
-    .mobile-menu-hamburger {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-    }
-
-    .mobile-menu-hamburger span {
-        display: block;
-        width: 16px;
-        height: 1.5px;
-        background: var(--accent-orange);
-        border-radius: 1px;
-    }
-
-    .mobile-menu-text {
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--text-bright);
-    }
-
+    
+    
+    
+    
+    
     /* ---- MOBILE OVERLAY ---- */
-    .mobile-overlay {
-        display: block !important;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.55);
-        z-index: 8000;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.4s ease;
-    }
-
-    .mobile-overlay.active {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
+    
+    
     /* ---- BOTTOM SHEET ---- */
-    .mobile-bottom-sheet {
-        display: block !important;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        background: rgba(8, 3, 0, 0.97);
-        border-top: 1.5px solid rgba(255, 106, 0, 0.3);
-        border-radius: 26px 26px 0 0;
-        z-index: 8500;
-        transform: translateY(100%);
-        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-        padding: 0.8rem 1.8rem 3rem;
-        box-sizing: border-box;
-    }
-
-    .mobile-bottom-sheet.active {
-        transform: translateY(0);
-    }
-
-    .mobile-sheet-handle {
-        width: 40px;
-        height: 4px;
-        background: rgba(255, 255, 255, 0.18);
-        border-radius: 2px;
-        margin: 0.3rem auto 1.8rem;
-    }
-
-    .mobile-sheet-nav {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .mobile-sheet-link {
-        display: flex;
-        align-items: center;
-        gap: 1.3rem;
-        padding: 1.25rem 0.5rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        text-decoration: none;
-        -webkit-tap-highlight-color: transparent !important;
-        user-select: none;
-        transition: background 0.15s ease;
-        border-radius: 8px;
-    }
-
-    .mobile-sheet-link:last-child {
-        border-bottom: none;
-    }
-
-    .mobile-sheet-link * {
-        pointer-events: none;
-    }
-
-    .mobile-sheet-num {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--accent-orange);
-        opacity: 0.65;
-        min-width: 22px;
-    }
-
-    .mobile-sheet-label {
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--text-bright);
-        letter-spacing: 0.05em;
-    }
-
-    .mobile-sheet-link:active {
-        background: rgba(255, 106, 0, 0.1);
-    }
-
-    .mobile-sheet-link:active .mobile-sheet-label {
-        color: var(--accent-orange);
-    }
-
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     /* ---- ENTRANCE ANIMATIONS ---- */
     .mobile-hero .mobile-header {
         opacity: 0;
@@ -2065,16 +1880,8 @@ body.splash-complete #app-container {
         animation: mhSlideUp 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.1s forwards;
     }
 
-    .mobile-hero .mobile-hero-footer {
-        opacity: 0;
-        animation: mhFadeIn 0.35s ease 0.2s forwards;
-    }
-
-    .mobile-hero .mobile-menu-btn {
-        opacity: 0;
-        animation: mhFadeIn 0.35s ease 0.2s forwards;
-    }
-
+    
+    
     @keyframes mhFadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
@@ -3867,5 +3674,256 @@ body.splash-complete #app-container {
     #specialties .bento-card.open,
     .spec-hint span {
         animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   PHONES: everything one tap away from the home screen, and projects that
+   can be swiped
+   ========================================================================== */
+#quote-text {
+    -webkit-user-select: text !important; /* Some iPhones cannot type without it */
+    user-select: text !important;
+}
+.mobile-nav,
+.portfolio-count {
+    display: none;
+}
+@media (max-width: 768px) {
+    .mobile-hero {
+        height: 100dvh;
+    }
+    .mobile-header {
+        justify-content: center;
+    }
+    /* The drawing takes the space that is left */
+    .mobile-geo {
+        width: auto;
+        height: min(310px, 100%);
+        aspect-ratio: 290 / 310;
+    }
+    .mobile-geo-rect {
+        width: 58.6%;
+        height: 66%;
+    }
+    .mobile-geo-circle {
+        top: 25.8%;
+        width: 93%;
+        height: auto;
+        aspect-ratio: 1;
+        box-sizing: border-box;
+    }
+    .mobile-hero-text {
+        margin-top: 0.8rem;
+    }
+    .mobile-hero-text h1 {
+        font-size: clamp(1.75rem, 8.6vw, 2.4rem);
+    }
+    .mobile-hero-text p {
+        max-width: 32ch;
+        margin: 0.7rem auto 0;
+        font-size: 1rem;
+        line-height: 1.4;
+        color: var(--text-muted);
+    }
+    .mobile-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+        flex-shrink: 0;
+        margin: clamp(0.9rem, 2.6vh, 1.6rem) 0 clamp(1rem, 3vh, 1.8rem);
+        padding-bottom: env(safe-area-inset-bottom);
+        opacity: 0;
+        animation: mhFadeIn 0.35s ease 0.2s forwards;
+    }
+    .mobile-nav-link {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        min-height: 64px;
+        box-sizing: border-box;
+        padding: 0.6rem 1rem;
+        border: 1.5px solid rgba(255, 106, 0, 0.55);
+        border-radius: 14px;
+        background: rgba(8, 3, 0, 0.45);
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+    .mobile-nav-link strong {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-bright);
+    }
+    .mobile-nav-link span {
+        font-size: 0.82rem;
+        line-height: 1.25;
+        color: var(--text-muted);
+    }
+    .mobile-nav-link:active {
+        background: rgba(255, 106, 0, 0.2);
+    }
+    .mobile-nav-link:focus-visible {
+        outline: 2px solid var(--text-bright);
+        outline-offset: 3px;
+    }
+    .mobile-nav-main {
+        border-color: var(--accent-orange);
+        background: var(--accent-orange);
+    }
+    .mobile-nav-main strong,
+    .mobile-nav-main span {
+        color: var(--bg-obsidian);
+    }
+    .mobile-nav-main:active {
+        background: #ff8126;
+    }
+
+    /* A close button that is easy to see and to hit */
+    .panel .close-btn {
+        top: 0.8rem !important;
+        width: 46px;
+        height: 46px;
+        border: 1.5px solid rgba(255, 106, 0, 0.5);
+        background: rgba(8, 3, 0, 0.75);
+        font-size: 1.9rem !important;
+        color: var(--text-bright);
+    }
+    #booking .close-btn {
+        flex-shrink: 0;
+    }
+
+    /* Projects */
+    #portfolio {
+        overscroll-behavior: contain;
+    }
+    #portfolio .project-video {
+        filter: brightness(0.85) !important;
+    }
+    #portfolio .project-card.mobile-detail-open .project-video {
+        filter: blur(12px) brightness(0.3) !important;
+    }
+    .mobile-project-overlay {
+        gap: 0.8rem;
+        padding: 3.5rem 1rem 0.9rem;
+    }
+    .mobile-project-name {
+        font-size: 1.15rem;
+        line-height: 1.2;
+    }
+    .mobile-detail-text {
+        flex-shrink: 0;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--accent-orange);
+        border-radius: 99px;
+        background: rgba(8, 3, 0, 0.7);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--text-bright);
+    }
+    .mobile-detail-panel::before {
+        content: 'Cerrar ×';
+        position: absolute;
+        top: 0.8rem;
+        right: 1rem;
+        font-size: 0.82rem;
+        color: var(--text-bright);
+    }
+    .mobile-detail-panel .project-whatsapp {
+        padding: 0.6rem 1rem;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent-orange);
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.95rem;
+        text-shadow: none;
+        color: var(--bg-obsidian);
+    }
+    #portfolio .portfolio-mobile-nav {
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .portfolio-nav-arrow {
+        flex-shrink: 0;
+        border-color: rgba(255, 106, 0, 0.6);
+    }
+    .portfolio-count {
+        display: block;
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        text-align: center;
+        color: var(--text-muted);
+    }
+    .portfolio-count strong {
+        display: block;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.1rem;
+        color: var(--text-bright);
+    }
+    #portfolio .portfolio-grid.turn {
+        animation: spec-in 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+}
+@media (max-width: 768px) and (min-height: 540px) {
+    #portfolio {
+        touch-action: pinch-zoom;
+    }
+}
+@media (max-width: 768px) and (max-height: 600px) {
+    .mobile-nav-link {
+        min-height: 54px;
+        padding: 0.4rem 0.8rem;
+    }
+}
+@media (max-width: 768px) {
+    /* Always at hand, even when the keyboard makes the panel scroll */
+    #booking .close-btn {
+        position: sticky !important;
+        top: 0.6rem !important;
+    }
+    .mobile-detail-panel h4 {
+        padding-right: 4.5rem;
+        line-height: 1.2;
+    }
+}
+@media (max-width: 768px) and (max-height: 600px) {
+    #booking {
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+    }
+    #booking .quote-phone,
+    #portfolio .mobile-detail-panel .project-tags {
+        display: none !important;
+    }
+    #booking .quote-chips {
+        gap: 0.35rem;
+    }
+    #booking .quote-chip span {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.8rem;
+    }
+    #quote-text {
+        height: 4.4rem;
+    }
+    #engine .faq-item {
+        padding: 0.35rem 0;
+    }
+    #engine .faq-question {
+        font-size: 0.95rem !important;
+        line-height: 1.3 !important;
+    }
+    #engine .lets-work-title {
+        font-size: 2.3rem !important;
+    }
+}
+/* Little height: the open project takes the whole space */
+@media (max-width: 768px) and (max-height: 700px) {
+    #portfolio .portfolio-grid:has(.mobile-detail-open) .project-card:not(.mobile-detail-open) {
+        display: none !important;
     }
 }

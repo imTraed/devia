@@ -153,79 +153,19 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             requestClose();
-            closeBottomSheet();
         }
     });
 
 
     /* ==========================================
-       2B. MOBILE BOTTOM SHEET & HERO NAVIGATION
+       2B. MOBILE HOME NAVIGATION
        ========================================== */
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileOverlay = document.getElementById('mobile-overlay');
-    const mobileBottomSheet = document.getElementById('mobile-bottom-sheet');
-    const mobileSheetLinks = document.querySelectorAll('.mobile-sheet-link');
-    const mobileHeaderLinks = document.querySelectorAll('.mobile-header-link');
-
-    const openBottomSheet = () => {
-        if (mobileBottomSheet) mobileBottomSheet.classList.add('active');
-        if (mobileOverlay) mobileOverlay.classList.add('active');
-    };
-
-    const closeBottomSheet = () => {
-        if (mobileBottomSheet) mobileBottomSheet.classList.remove('active');
-        if (mobileOverlay) mobileOverlay.classList.remove('active');
-    };
-
-    // Toggle bottom sheet on MENÚ button tap
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', (e) => {
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', e => {
             e.preventDefault();
-            if (mobileBottomSheet && mobileBottomSheet.classList.contains('active')) {
-                closeBottomSheet();
-            } else {
-                openBottomSheet();
-            }
-        });
-    }
-
-    // Close bottom sheet when tapping overlay
-    if (mobileOverlay) {
-        mobileOverlay.addEventListener('click', () => {
-            closeBottomSheet();
-        });
-    }
-
-    // Bottom sheet link → close sheet → open panel
-    mobileSheetLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const panelId = link.getAttribute('data-panel');
-            const targetPanel = document.getElementById(panelId);
-
-            closeBottomSheet();
-
-            if (targetPanel) {
-                setTimeout(() => {
-                    openPanel(targetPanel);
-                }, 60); // The panel slides in while the sheet leaves
-            }
+            openPanel(document.getElementById(link.dataset.panel));
         });
     });
-
-    // Mobile header direct links (PORTAFOLIO / CONTACTO)
-    mobileHeaderLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const panelId = link.getAttribute('data-panel');
-            const targetPanel = document.getElementById(panelId);
-
-            if (targetPanel) {
-                openPanel(targetPanel);
-            }
-        });
-    });
-
 
     /* ==========================================
        3. DYNAMIC MOUSE TRACKING GLOWING BLOB (Orange/Amber Theme)
@@ -261,6 +201,27 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
     // Note: Accordion interactions are retired as team cards were unified into a single spotlight profile.
 
+
+    // Phones: swiping up or left goes to the next one (1), down or right to the previous one (-1)
+    function onSwipe(panel, move) {
+        let start = null;
+        panel.addEventListener('touchstart', e => {
+            start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        panel.addEventListener('touchcancel', () => { start = null; });
+        panel.addEventListener('touchend', e => {
+            if (!start || window.innerWidth > 768) return;
+            const x = start.x - e.changedTouches[0].clientX;
+            const y = start.y - e.changedTouches[0].clientY;
+            start = null;
+            const vertical = Math.abs(y) > Math.abs(x);
+            if (Math.max(Math.abs(x), Math.abs(y)) < 40) return;
+            // Where there is something to scroll, leave the vertical gesture alone
+            const detail = e.target.closest('.mobile-detail-panel');
+            if (vertical && [panel, detail].some(box => box && box.scrollHeight > box.clientHeight + 2)) return;
+            move((vertical ? y : x) > 0 ? 1 : -1);
+        }, { passive: true });
+    }
 
     /* ==========================================
        7. SPECIALTIES LIST (desktop: one row is always open)
@@ -311,30 +272,12 @@ document.addEventListener('DOMContentLoaded', () => {
         showSpecialty(index);
     }));
 
-    // Phones: swiping up or left goes to the next one, down or right to the previous one
-    let swipeStart = null;
-    specialtyPanel.addEventListener('touchstart', e => {
-        swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-        specialtyPanel.classList.add('holding'); // The bar waits while the finger is down
-    }, { passive: true });
-    specialtyPanel.addEventListener('touchcancel', () => {
-        swipeStart = null;
-        specialtyPanel.classList.remove('holding');
-    });
-    specialtyPanel.addEventListener('touchend', e => {
-        specialtyPanel.classList.remove('holding');
-        if (!swipeStart || window.innerWidth > 768) return;
-        const x = swipeStart.x - e.changedTouches[0].clientX;
-        const y = swipeStart.y - e.changedTouches[0].clientY;
-        swipeStart = null;
-        const vertical = Math.abs(y) > Math.abs(x);
-        if (Math.max(Math.abs(x), Math.abs(y)) < 40) return;
-        // Very low screens do scroll: leave the vertical gesture alone there
-        if (vertical && specialtyPanel.scrollHeight > specialtyPanel.clientHeight + 2) return;
+    specialtyPanel.addEventListener('touchstart', () => specialtyPanel.classList.add('holding'), { passive: true }); // The bar waits while the finger is down
+    ['touchend', 'touchcancel'].forEach(type => specialtyPanel.addEventListener(type, () => specialtyPanel.classList.remove('holding')));
+    onSwipe(specialtyPanel, step => {
         specialtyTabs.classList.remove('auto');
-        const current = specialtyRows.findIndex(row => row.classList.contains('open'));
-        showSpecialty(current + ((vertical ? y : x) > 0 ? 1 : -1));
-    }, { passive: true });
+        showSpecialty(specialtyRows.findIndex(row => row.classList.contains('open')) + step);
+    });
 
     /* ==========================================
        7B. CONTACT (writes the WhatsApp message from the chosen options)
@@ -527,28 +470,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Update arrow states
-        const prevBtn = document.getElementById('portfolio-prev');
-        const nextBtn = document.getElementById('portfolio-next');
-        if (prevBtn) prevBtn.style.opacity = page === 0 ? '0.3' : '1';
-        if (nextBtn) nextBtn.style.opacity = page >= totalPages - 1 ? '0.3' : '1';
+        document.getElementById('portfolio-count').textContent = `${start + 1} y ${end} de ${allProjectCards.length}`;
     }
 
-    // Arrow button listeners
-    const prevBtn = document.getElementById('portfolio-prev');
-    const nextBtn = document.getElementById('portfolio-next');
-    if (prevBtn) {
-        prevBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (mobilePortfolioPage > 0) showMobilePortfolioPage(mobilePortfolioPage - 1);
-        });
+    // Arrows and swipes; after the last page comes the first one
+    const portfolioGrid = document.querySelector('.portfolio-grid');
+    function turnPortfolioPage(step) {
+        portfolioGrid.style.setProperty('--spec-dir', step);
+        portfolioGrid.classList.remove('turn');
+        void portfolioGrid.offsetWidth; // Restarts the animation
+        portfolioGrid.classList.add('turn');
+        showMobilePortfolioPage((mobilePortfolioPage + step + totalPages) % totalPages);
     }
-    if (nextBtn) {
-        nextBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (mobilePortfolioPage < totalPages - 1) showMobilePortfolioPage(mobilePortfolioPage + 1);
-        });
-    }
+    document.getElementById('portfolio-prev').addEventListener('click', () => turnPortfolioPage(-1));
+    document.getElementById('portfolio-next').addEventListener('click', () => turnPortfolioPage(1));
+    onSwipe(document.getElementById('portfolio'), turnPortfolioPage);
 
     // Mobile detail toggle - click anywhere on project card to toggle details
     document.querySelectorAll('.project-card').forEach(card => {
