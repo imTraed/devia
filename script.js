@@ -581,40 +581,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* ==========================================
-       9. SWIPE-UP TO CLOSE PANELS (Mobile Gesture Navigation)
-       ========================================== */
-    panels.forEach(panel => {
-        if (panel.id === 'specialties') return; // There, swiping changes the service
-        let touchStartY = 0;
-        let touchStartX = 0;
-
-        panel.addEventListener('touchstart', (e) => {
-            if (window.innerWidth <= 768) {
-                touchStartY = e.touches[0].clientY;
-                touchStartX = e.touches[0].clientX;
-            }
-        }, { passive: true });
-
-        panel.addEventListener('touchend', (e) => {
-            if (window.innerWidth <= 768 && !e.target.closest('textarea')) {
-                const touchEndY = e.changedTouches[0].clientY;
-                const touchEndX = e.changedTouches[0].clientX;
-                const deltaY = touchStartY - touchEndY; // Positive means swiping UP (finger moves up)
-                const deltaX = Math.abs(touchStartX - touchEndX);
-
-                // Swipe-up threshold: 70px vertical displacement, mainly vertical swipe
-                if (deltaY > 70 && deltaX < 50) {
-                    // Check if scroll is at or near the absolute bottom of this panel
-                    const isAtBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 12;
-                    if (isAtBottom) {
-                        requestClose();
-                    }
-                }
-            }
-        }, { passive: true });
-    });
-
     // Once the home page is ready, fetch what the panels need so they open complete
     window.addEventListener('load', () => {
         const warmUp = () => {
