@@ -48,7 +48,9 @@
         <div class="mobile-hero">
             <!-- Top Header Bar -->
             <div class="mobile-header">
+                <a href="#portfolio" class="mobile-header-link" data-panel="portfolio">PORTAFOLIO</a>
                 <img src="assets/devia_logo.webp" width="1024" height="274" alt="devIA" class="mobile-header-logo">
+                <a href="#booking" class="mobile-header-link" data-panel="booking">CONTACTO</a>
             </div>
 
             <!-- Geometric Design Element -->
@@ -64,16 +66,27 @@
             <!-- Hero Statement Text -->
             <div class="mobile-hero-text">
                 <h1>CONSTRUIMOS<br>EL FUTURO<br>CON CÓDIGO<br>INTELIGENTE</h1>
-                <p>Automatizamos tareas y creamos webs, sistemas e IA para tu negocio.</p>
             </div>
 
-            <!-- The four sections, one tap away -->
-            <nav class="mobile-nav" aria-label="Apartados">
-                <a href="#portfolio" class="mobile-nav-link" data-panel="portfolio"><strong>Proyectos</strong><span>8 en vídeo</span></a>
-                <a href="#specialties" class="mobile-nav-link" data-panel="specialties"><strong>Especialidades</strong><span>Qué hacemos</span></a>
-                <a href="#engine" class="mobile-nav-link" data-panel="engine"><strong>Ingeniería</strong><span>Quién lo hace</span></a>
-                <a href="#booking" class="mobile-nav-link mobile-nav-main" data-panel="booking"><strong>Contacto</strong><span>Por WhatsApp</span></a>
-            </nav>
+            <!-- Footer Info -->
+            <div class="mobile-hero-footer">
+                <div class="mobile-footer-col">
+                    <span class="mobile-footer-label">devIA® AGENCIA</span>
+                    <span class="mobile-footer-value">INGENIERÍA DE SOFTWARE</span>
+                </div>
+                <div class="mobile-footer-col mobile-footer-col-right">
+                    <span class="mobile-footer-label">DESDE 2024</span>
+                    <span class="mobile-footer-value">INNOVACIÓN GLOBAL</span>
+                </div>
+            </div>
+
+            <!-- Menu Button -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <div class="mobile-menu-hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="mobile-menu-text">MENÚ</span>
+            </button>
         </div>
 
         <!-- ========================================== -->
@@ -341,7 +354,7 @@
                     <span class="panel-index">_02 // PORTFOLIO</span>
                     <!-- Mobile title replaces desktop h2 -->
                     <h2 class="portfolio-title-desktop">Labs &amp; Proyectos</h2>
-                    <h2 class="portfolio-title-mobile">(PROYECTOS)</h2>
+                    <h2 class="portfolio-title-mobile">(PORTAFOLIO)</h2>
                     <p class="panel-lead">Proyectos reales para negocios y productos propios. Míralos funcionando.</p>
                     
                     <!-- Portfolio Grid -->
@@ -717,15 +730,12 @@
                         </div>
                     </div>
 
-                    <!-- Mobile Portfolio Navigation Arrows -->
-                    <div class="portfolio-mobile-nav" id="portfolio-mobile-nav">
-                        <button id="portfolio-prev" class="portfolio-nav-arrow" aria-label="Anterior">
-                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                        <p class="portfolio-count" aria-live="polite"><strong id="portfolio-count"></strong>Desliza para ver más</p>
-                        <button id="portfolio-next" class="portfolio-nav-arrow" aria-label="Siguiente">
-                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
-                        </button>
+                    <!-- Phones: one dot per page -->
+                    <div class="portfolio-dots">
+                        <button type="button" aria-label="Proyectos 1 y 2" aria-current="true"><i></i></button>
+                        <button type="button" aria-label="Proyectos 3 y 4"><i></i></button>
+                        <button type="button" aria-label="Proyectos 5 y 6"><i></i></button>
+                        <button type="button" aria-label="Proyectos 7 y 8"><i></i></button>
                     </div>
                 </div>
             </section>
@@ -800,7 +810,7 @@
                                 <span class="leader-status">Disponible para proyectos</span>
                             </div>
                             <p class="leader-role">Full Stack Developer · Dirección técnica de devIA · Ecuador</p>
-                            <p class="leader-bio">Hago software que le ahorra tiempo real a la gente: apps web, productos con IA, automatización de procesos (RPA) y herramientas para el campo. Desde un copiloto GPS para rally hasta un robot que descarga solo los reportes contables de una empresa.</p>
+                            <p class="leader-bio">Hago software que le ahorra tiempo real a la gente: apps web, productos con IA, automatización de procesos (RPA) y herramientas para el campo.<span class="leader-more"> Desde un copiloto GPS para rally hasta un robot que descarga solo los reportes contables de una empresa.</span></p>
 
                             <dl class="leader-stack">
                                 <div><dt>Backend, datos e IA</dt><dd>Python, Flask, PostgreSQL, SQLite, LLMs (Groq, Llama), YOLO, OpenCV</dd></div>
@@ -818,73 +828,37 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Mobile FAQ Layout for Engineering -->
-                    <div class="faq-section">
-                        <h2 class="faq-main-title">(INGENIERÍA Y<br>LIDERAZGO)</h2>
-                        
-                        <div class="faq-container">
-                            <div class="faq-item">
-                                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
-                                    <span class="faq-num">01</span>
-                                    <span>¿Cuál es nuestra filosofía de desarrollo?</span>
-                                    <span class="faq-icon">↓</span>
-                                </div>
-                                <div class="faq-answer">
-                                    <p>La tecnología que no reduce costos o multiplica ingresos es solo una distracción. En devIA no experimentamos con herramientas de moda; construimos motores de eficiencia corporativa.</p>
-                                </div>
-                            </div>
-                            
-                            <div class="faq-item">
-                                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
-                                    <span class="faq-num">02</span>
-                                    <span>¿Qué tipo de plataformas construimos?</span>
-                                    <span class="faq-icon">↓</span>
-                                </div>
-                                <div class="faq-answer">
-                                    <p>Desarrollamos plataformas web de alto rendimiento y las conectamos con Inteligencia Artificial. Reemplazamos procesos lentos y propensos al error con infraestructuras que operan, analizan y escalan 24/7.</p>
-                                </div>
-                            </div>
-
-                            <div class="faq-item">
-                                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
-                                    <span class="faq-num">03</span>
-                                    <span>¿Quién dirige la arquitectura técnica?</span>
-                                    <span class="faq-icon">↓</span>
-                                </div>
-                                <div class="faq-answer">
-                                    <p><strong>Joshua Jacome, Full Stack Developer.</strong> Python, IA y automatización desde Ecuador. Hace software que ahorra tiempo real: apps web, productos con IA y robots que se encargan del trabajo repetitivo.</p>
-                                    <div class="faq-links">
-                                        <a href="https://itraed.com/" target="_blank" rel="noopener noreferrer">Portafolio</a>
-                                        <a href="https://github.com/imTraed" target="_blank" rel="noopener noreferrer">GitHub</a>
-                                        <a href="https://www.linkedin.com/in/itraed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                                        <a href="https://www.instagram.com/itraed/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="faq-item">
-                                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
-                                    <span class="faq-num">04</span>
-                                    <span>¿Cuál es el objetivo final de integrar IA?</span>
-                                    <span class="faq-icon">↓</span>
-                                </div>
-                                <div class="faq-answer">
-                                    <p>Que tu equipo deje de hacer a mano lo que puede hacer una máquina. Un ejemplo real: con Trackup, Naluec se ahorra de 5 a 8 horas de trabajo manual al día.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a class="lets-work-container" href="https://wa.me/593996332723?text=Hola%2C%20vi%20el%20portafolio%20de%20devIA%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">
-                            <span class="lets-work-title">TRABAJEMOS<br>JUNTOS</span>
-                            <span class="lets-work-cta">Escríbenos por WhatsApp →</span>
-                        </a>
-                    </div>
                 </div>
             </section>
 
         </main>
         
+    </div>
+
+    <!-- Mobile Bottom Sheet Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Mobile Bottom Sheet Navigation -->
+    <div class="mobile-bottom-sheet" id="mobile-bottom-sheet">
+        <div class="mobile-sheet-handle"></div>
+        <nav class="mobile-sheet-nav">
+            <a href="#specialties" class="mobile-sheet-link" data-panel="specialties">
+                <span class="mobile-sheet-num">01</span>
+                <span class="mobile-sheet-label">ESPECIALIDADES<small>Lo que hacemos</small></span>
+            </a>
+            <a href="#portfolio" class="mobile-sheet-link" data-panel="portfolio">
+                <span class="mobile-sheet-num">02</span>
+                <span class="mobile-sheet-label">PORTAFOLIO<small>8 proyectos en vídeo</small></span>
+            </a>
+            <a href="#booking" class="mobile-sheet-link" data-panel="booking">
+                <span class="mobile-sheet-num">03</span>
+                <span class="mobile-sheet-label">CONTACTO<small>Escríbenos por WhatsApp</small></span>
+            </a>
+            <a href="#engine" class="mobile-sheet-link" data-panel="engine">
+                <span class="mobile-sheet-num">04</span>
+                <span class="mobile-sheet-label">INGENIERÍA & LIDERAZGO<small>Joshua Jacome, quién está detrás</small></span>
+            </a>
+        </nav>
     </div>
 
 </body>

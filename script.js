@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('panel-open'); // Pauses the background animations
 
         // Posters are only requested once the portfolio is actually opened
-        // (on mobile, page by page: see showMobilePortfolioPage)
+        // (on mobile, page by page: see markPortfolioPage)
         if (targetPanel.id === 'portfolio' && window.innerWidth > 768) {
             portfolioVideos.forEach(showPoster);
         }
@@ -153,19 +153,79 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             requestClose();
+            closeBottomSheet();
         }
     });
 
 
     /* ==========================================
-       2B. MOBILE HOME NAVIGATION
+       2B. MOBILE BOTTOM SHEET & HERO NAVIGATION
        ========================================== */
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', e => {
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileBottomSheet = document.getElementById('mobile-bottom-sheet');
+    const mobileSheetLinks = document.querySelectorAll('.mobile-sheet-link');
+    const mobileHeaderLinks = document.querySelectorAll('.mobile-header-link');
+
+    const openBottomSheet = () => {
+        if (mobileBottomSheet) mobileBottomSheet.classList.add('active');
+        if (mobileOverlay) mobileOverlay.classList.add('active');
+    };
+
+    const closeBottomSheet = () => {
+        if (mobileBottomSheet) mobileBottomSheet.classList.remove('active');
+        if (mobileOverlay) mobileOverlay.classList.remove('active');
+    };
+
+    // Toggle bottom sheet on MENÚ button tap
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            openPanel(document.getElementById(link.dataset.panel));
+            if (mobileBottomSheet && mobileBottomSheet.classList.contains('active')) {
+                closeBottomSheet();
+            } else {
+                openBottomSheet();
+            }
+        });
+    }
+
+    // Close bottom sheet when tapping overlay
+    if (mobileOverlay) {
+        mobileOverlay.addEventListener('click', () => {
+            closeBottomSheet();
+        });
+    }
+
+    // Bottom sheet link → close sheet → open panel
+    mobileSheetLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const panelId = link.getAttribute('data-panel');
+            const targetPanel = document.getElementById(panelId);
+
+            closeBottomSheet();
+
+            if (targetPanel) {
+                setTimeout(() => {
+                    openPanel(targetPanel);
+                }, 60); // The panel slides in while the sheet leaves
+            }
         });
     });
+
+    // Mobile header direct links (PORTAFOLIO / CONTACTO)
+    mobileHeaderLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const panelId = link.getAttribute('data-panel');
+            const targetPanel = document.getElementById(panelId);
+
+            if (targetPanel) {
+                openPanel(targetPanel);
+            }
+        });
+    });
+
 
     /* ==========================================
        3. DYNAMIC MOUSE TRACKING GLOWING BLOB (Orange/Amber Theme)
@@ -202,25 +262,111 @@ document.addEventListener('DOMContentLoaded', () => {
     // Note: Accordion interactions are retired as team cards were unified into a single spotlight profile.
 
 
-    // Phones: swiping up or left goes to the next one (1), down or right to the previous one (-1)
-    function onSwipe(panel, move) {
-        let start = null;
+    // Phones: slides that follow the finger. Each slide is a group of elements that
+    // move together; --off tells every one how far it is from the visible place
+    function makeCarousel(panel, slides, onChange, onSettle, onTouch) {
+        const count = slides.length;
+        const wrap = distance => {
+            const d = ((distance % count) + count) % count;
+            return d > count / 2 ? d - count : d;
+        };
+        const slideWidth = () => window.innerWidth * 0.96; // 88% card + 8% gap
+        const place = (index, off) => slides[index].forEach(el => el.style.setProperty('--off', off));
+        let current = 0;
+        let position = 0; // Same as current, except while something moves
+        let timer = null;
+        let drag = null;
+        let draggedAt = 0;
+
+        const show = pos => slides.forEach((slide, i) => place(i, wrap(i - pos)));
+
+        // Glides from wherever it is now; target may go past the ends, it wraps around
+        const glide = target => {
+            clearTimeout(timer);
+            panel.classList.add('moving');
+            panel.classList.remove('gliding');
+            slides.forEach((slide, i) => place(i, wrap(i - target) + target - position));
+            void panel.offsetWidth; // Applies the starting point before gliding
+            panel.classList.add('gliding');
+            slides.forEach((slide, i) => place(i, wrap(i - target)));
+            const index = ((target % count) + count) % count;
+            const changed = index !== current;
+            current = position = index;
+            if (changed) onChange(index);
+            timer = setTimeout(() => {
+                panel.classList.remove('moving', 'gliding');
+                onSettle(index); // Videos start once it is still, so they do not slow the movement
+            }, 440);
+        };
+
         panel.addEventListener('touchstart', e => {
-            start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+            if (window.innerWidth > 768 || e.touches.length !== 1) { drag = null; return; }
+            if (panel.classList.contains('gliding')) {
+                // Caught in the middle: carry on from there
+                clearTimeout(timer);
+                const now = new DOMMatrix(getComputedStyle(slides[current][0]).transform).m41 / slideWidth();
+                position = current - now;
+                panel.classList.remove('gliding');
+                show(position);
+            }
+            drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, from: position, axis: null, delta: 0, time: e.timeStamp, speed: 0 };
         }, { passive: true });
-        panel.addEventListener('touchcancel', () => { start = null; });
-        panel.addEventListener('touchend', e => {
-            if (!start || window.innerWidth > 768) return;
-            const x = start.x - e.changedTouches[0].clientX;
-            const y = start.y - e.changedTouches[0].clientY;
-            start = null;
-            const vertical = Math.abs(y) > Math.abs(x);
-            if (Math.max(Math.abs(x), Math.abs(y)) < 40) return;
-            // Where there is something to scroll, leave the vertical gesture alone
-            const detail = e.target.closest('.mobile-detail-panel');
-            if (vertical && [panel, detail].some(box => box && box.scrollHeight > box.clientHeight + 2)) return;
-            move((vertical ? y : x) > 0 ? 1 : -1);
+
+        panel.addEventListener('touchmove', e => {
+            if (!drag) return;
+            const x = e.touches[0].clientX - drag.x;
+            const y = e.touches[0].clientY - drag.y;
+            if (!drag.axis) {
+                if (Math.max(Math.abs(x), Math.abs(y)) < 8) return;
+                drag.axis = Math.abs(x) >= Math.abs(y) ? 'x' : 'y';
+                // Where there is something to scroll, leave the vertical gesture alone
+                const detail = e.target.closest('.mobile-detail-panel');
+                if (drag.axis === 'y' && [panel, detail].some(box => box && box.scrollHeight > box.clientHeight + 2)) { drag = null; return; }
+                panel.classList.add('moving');
+                onTouch();
+            }
+            const delta = drag.axis === 'x' ? x : y;
+            const elapsed = e.timeStamp - drag.time;
+            if (elapsed > 0) drag.speed = (delta - drag.delta) / elapsed;
+            drag.time = e.timeStamp;
+            drag.delta = delta;
+            position = drag.from - Math.max(-1, Math.min(1, delta / slideWidth()));
+            show(position);
         }, { passive: true });
+
+        const release = () => {
+            if (!drag) return;
+            const { axis, delta, speed } = drag;
+            drag = null;
+            if (!axis) {
+                if (position !== current) glide(Math.round(position));
+                return;
+            }
+            draggedAt = Date.now();
+            const far = Math.abs(delta) > slideWidth() * 0.16;
+            const quick = Math.abs(speed) > 0.3 && speed * delta > 0 && Math.abs(delta) > 24;
+            glide(current + (far || quick ? (delta < 0 ? 1 : -1) : 0));
+        };
+        panel.addEventListener('touchend', release);
+        panel.addEventListener('touchcancel', release);
+        // The end of a swipe is not a tap
+        panel.addEventListener('click', e => {
+            if (Date.now() - draggedAt > 300) return;
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
+
+        show(0);
+        return {
+            glide: index => { if (index !== current) glide(index); },
+            next: () => glide(current + 1),
+            jump: index => {
+                clearTimeout(timer);
+                panel.classList.remove('moving', 'gliding');
+                current = position = index;
+                show(index);
+            }
+        };
     }
 
     /* ==========================================
@@ -242,18 +388,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const specialtyTabs = document.querySelector('.spec-tabs');
     const specialtyButtons = Array.from(specialtyTabs.querySelectorAll('button'));
 
-    function showSpecialty(index) {
-        const current = specialtyRows.findIndex(row => row.classList.contains('open'));
-        if (index === current) return;
-        const next = (index + specialtyRows.length) % specialtyRows.length;
-        specialtyPanel.style.setProperty('--spec-dir', index > current ? 1 : -1);
-        specialtyRows.forEach((row, i) => row.classList.toggle('open', i === next));
-        specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === next));
+    function markSpecialty(index) {
+        specialtyRows.forEach((row, i) => row.classList.toggle('open', i === index));
+        specialtyShots.forEach((shot, i) => shot.classList.toggle('show', i === index));
         specialtyButtons.forEach((button, i) => {
-            if (i === next) button.setAttribute('aria-current', 'true');
+            if (i === index) button.setAttribute('aria-current', 'true');
             else button.removeAttribute('aria-current');
         });
-        playSpecialty();
+    }
+
+    const specialtySlides = makeCarousel(
+        specialtyPanel,
+        specialtyRows.map((row, i) => [specialtyShots[i], row]),
+        markSpecialty,
+        playSpecialty,
+        () => specialtyTabs.classList.remove('auto')
+    );
+
+    function showSpecialty(index) {
+        if (window.innerWidth <= 768) {
+            specialtySlides.glide(index);
+        } else if (!specialtyRows[index].classList.contains('open')) {
+            specialtySlides.jump(index);
+            markSpecialty(index);
+            playSpecialty();
+        }
     }
 
     specialtyRows.forEach((row, index) => {
@@ -264,9 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Phones: it advances when the bar is full, until the visitor takes over
-    specialtyTabs.addEventListener('animationend', () => {
-        showSpecialty(specialtyRows.findIndex(row => row.classList.contains('open')) + 1);
-    });
+    specialtyTabs.addEventListener('animationend', () => specialtySlides.next());
     specialtyButtons.forEach((button, index) => button.addEventListener('click', () => {
         specialtyTabs.classList.remove('auto');
         showSpecialty(index);
@@ -274,10 +431,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     specialtyPanel.addEventListener('touchstart', () => specialtyPanel.classList.add('holding'), { passive: true }); // The bar waits while the finger is down
     ['touchend', 'touchcancel'].forEach(type => specialtyPanel.addEventListener(type, () => specialtyPanel.classList.remove('holding')));
-    onSwipe(specialtyPanel, step => {
-        specialtyTabs.classList.remove('auto');
-        showSpecialty(specialtyRows.findIndex(row => row.classList.contains('open')) + step);
-    });
 
     /* ==========================================
        7B. CONTACT (writes the WhatsApp message from the chosen options)
@@ -354,7 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) pausePortfolioVideos();
         else if (document.getElementById('portfolio').classList.contains('active')) {
-            if (window.innerWidth <= 768) showMobilePortfolioPage(mobilePortfolioPage);
+            if (window.innerWidth <= 768) playPortfolioPage();
             else projectCards.forEach(card => {
                 if (card.matches(':hover') || card.classList.contains('expanded')) {
                     const video = card.querySelector('.project-video');
@@ -415,105 +568,78 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================
        8B. MOBILE PORTFOLIO CAROUSEL (Image-2 Style)
        ========================================== */
-    let mobilePortfolioPage = 0;
     const CARDS_PER_PAGE = 2;
     const allProjectCards = Array.from(projectCards);
-    const totalPages = Math.ceil(allProjectCards.length / CARDS_PER_PAGE);
+    const portfolioPanel = document.getElementById('portfolio');
+    const portfolioGrid = document.querySelector('.portfolio-grid');
+    const portfolioDots = Array.from(document.querySelectorAll('.portfolio-dots button'));
+    const pageOf = card => Math.floor(allProjectCards.indexOf(card) / CARDS_PER_PAGE);
+    let portfolioPage = 0;
+
+    function closeProjectDetail() {
+        allProjectCards.forEach(card => card.classList.remove('mobile-detail-open'));
+        portfolioGrid.classList.remove('open-1', 'open-2');
+    }
+
+    function markPortfolioPage(page) {
+        portfolioPage = page;
+        closeProjectDetail();
+        allProjectCards.forEach(card => {
+            card.classList.toggle('on-page', pageOf(card) === page);
+            // The neighbours need their picture ready before the finger brings them in
+            const distance = Math.abs(pageOf(card) - page);
+            if (portfolioPanel.classList.contains('active') && (distance <= 1 || distance === portfolioDots.length - 1)) {
+                showPoster(card.querySelector('.project-video'));
+            }
+        });
+        portfolioDots.forEach((dot, i) => {
+            if (i === page) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+    }
+
+    function playPortfolioPage() {
+        allProjectCards.forEach(card => {
+            const video = card.querySelector('.project-video');
+            if (pageOf(card) === portfolioPage) playPortfolioVideo(video);
+            else video.pause();
+        });
+    }
+
+    const portfolioSlides = makeCarousel(
+        portfolioPanel,
+        portfolioDots.map((dot, page) => allProjectCards.filter(card => pageOf(card) === page)),
+        markPortfolioPage,
+        playPortfolioPage,
+        () => {}
+    );
+    portfolioDots.forEach((dot, page) => dot.addEventListener('click', () => portfolioSlides.glide(page)));
+    markPortfolioPage(0);
+
+    function initMobilePortfolio() {
+        portfolioSlides.jump(0);
+        markPortfolioPage(0);
+        playPortfolioPage();
+    }
 
     const mobileViewport = window.matchMedia('(max-width: 768px)');
     mobileViewport.addEventListener('change', () => {
         pausePortfolioVideos();
-        const portfolioOpen = document.getElementById('portfolio').classList.contains('active');
+        const portfolioOpen = portfolioPanel.classList.contains('active');
         if (mobileHero) mobileHero.classList.toggle('hidden', mobileViewport.matches && !!document.querySelector('.panel.active'));
-        if (mobileViewport.matches && portfolioOpen) {
-            showMobilePortfolioPage(mobilePortfolioPage);
-        } else if (!mobileViewport.matches) {
-            allProjectCards.forEach(card => {
-                card.style.removeProperty('display');
-                const video = card.querySelector('.project-video');
-                if (video) {
-                    if (portfolioOpen) showPoster(video);
-                    video.style.removeProperty('opacity');
-                    video.style.removeProperty('filter');
-                }
-            });
-        }
+        if (!portfolioOpen) return;
+        if (mobileViewport.matches) playPortfolioPage();
+        else portfolioVideos.forEach(showPoster);
     });
 
-    function initMobilePortfolio() {
-        if (window.innerWidth > 768) return;
-        mobilePortfolioPage = 0;
-        showMobilePortfolioPage(0);
-    }
-
-    function showMobilePortfolioPage(page) {
-        mobilePortfolioPage = page;
-        const start = page * CARDS_PER_PAGE;
-        const end = start + CARDS_PER_PAGE;
-
-        allProjectCards.forEach((card, i) => {
-            const video = card.querySelector('.project-video');
-            if (i >= start && i < end) {
-                card.style.display = 'flex';
-                card.classList.remove('mobile-detail-open');
-                // Auto-play video
-                if (video) {
-                    showPoster(video);
-                    video.style.opacity = '1';
-                    video.style.filter = 'brightness(0.6)';
-                    const p = playPortfolioVideo(video);
-                    if (p !== undefined) p.catch(() => {});
-                }
-            } else {
-                card.style.display = 'none';
-                if (video) { video.pause(); video.currentTime = 0; }
-            }
-        });
-
-        document.getElementById('portfolio-count').textContent = `${start + 1} y ${end} de ${allProjectCards.length}`;
-    }
-
-    // Arrows and swipes; after the last page comes the first one
-    const portfolioGrid = document.querySelector('.portfolio-grid');
-    function turnPortfolioPage(step) {
-        portfolioGrid.style.setProperty('--spec-dir', step);
-        portfolioGrid.classList.remove('turn');
-        void portfolioGrid.offsetWidth; // Restarts the animation
-        portfolioGrid.classList.add('turn');
-        showMobilePortfolioPage((mobilePortfolioPage + step + totalPages) % totalPages);
-    }
-    document.getElementById('portfolio-prev').addEventListener('click', () => turnPortfolioPage(-1));
-    document.getElementById('portfolio-next').addEventListener('click', () => turnPortfolioPage(1));
-    onSwipe(document.getElementById('portfolio'), turnPortfolioPage);
-
-    // Mobile detail toggle - click anywhere on project card to toggle details
-    document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768) {
-                card.classList.toggle('mobile-detail-open');
-            }
-        });
-    });
-
-    /* ==========================================
-       9B. ENGINEERING FAQ ACCORDION (MOBILE)
-       ========================================== */
-    const faqItems = document.querySelectorAll('.faq-item');
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        const toggle = () => {
-            const willOpen = !item.classList.contains('active');
-            faqItems.forEach(other => {
-                const open = other === item && willOpen;
-                other.classList.toggle('active', open);
-                other.querySelector('.faq-question').setAttribute('aria-expanded', open);
-            });
-        };
-        question.addEventListener('click', toggle);
-        question.addEventListener('keydown', e => {
-            if (e.key !== 'Enter' && e.key !== ' ') return;
-            e.preventDefault();
-            toggle();
+    // Tap anywhere on a project to open or close its details
+    allProjectCards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+            if (window.innerWidth > 768) return;
+            const willOpen = !card.classList.contains('mobile-detail-open');
+            closeProjectDetail();
+            card.classList.toggle('mobile-detail-open', willOpen);
+            portfolioGrid.classList.toggle(`open-${i % CARDS_PER_PAGE + 1}`, willOpen);
         });
     });
 

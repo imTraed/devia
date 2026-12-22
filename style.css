@@ -1095,66 +1095,25 @@ body.splash-complete #app-container {
     overflow: hidden;
 }
 
-
-
-
-
-
-
-
-
-
-@media (max-width: 768px) {
-}
-
 /* ==========================================================================
    04. ABOUT ENGINE PANEL STYLING (Agency Philosophy & Team)
    ========================================================================== */
 
-
-
-
-
-
 /* Executive Spotlight Card for Technical Leadership */
-
-
-
-
-
-
-
 
 @keyframes blink-dot {
     0%, 100% { opacity: 0.4; }
     50% { opacity: 1; }
 }
 
-
-
-
-
-
 /* Base custom badge styling globally */
-
 
 /* Individual badge color-coded glows */
 
-
-
-
-
-
-
-
-
-
 @media (max-width: 768px) {
-    
-    
+
     /* Make the team spotlight read as a continuous page text instead of a boxed card on mobile */
-    
-    
+
 }
 
 /* ==========================================================================
@@ -1211,7 +1170,6 @@ body.splash-complete #app-container {
     .project-card.expanded .project-image-placeholder::after {
         opacity: 0; /* Fully clear video background */
     }
-    
 
 }
 
@@ -1518,8 +1476,7 @@ body.splash-complete #app-container {
         font-size: 1.05rem;
         margin-bottom: 2.5rem;
     }
-    
-    
+
     /* Portfolio mobile overrides */
     .project-card {
         height: 120px;
@@ -1710,14 +1667,20 @@ body.splash-complete #app-container {
         display: none;
     }
     .mobile-hero,
+    .mobile-overlay,
+    .mobile-bottom-sheet {
+        display: none !important;
     }
+}
 
 /* ==========================================================================
    MOBILE HERO LANDING PAGE (TWICE-Inspired Geometric Layout)
    ========================================================================== */
 
 /* Hidden by default — shown only inside mobile media query */
-.mobile-hero {
+.mobile-hero,
+.mobile-overlay,
+.mobile-bottom-sheet {
     display: none;
 }
 
@@ -1758,8 +1721,26 @@ body.splash-complete #app-container {
         flex-shrink: 0;
     }
 
-    
-    
+    .mobile-header-link {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--text-bright);
+        text-decoration: none;
+        opacity: 0.8;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent !important;
+        user-select: none;
+        transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .mobile-header-link:active {
+        color: var(--accent-orange);
+        opacity: 1;
+    }
+
     .mobile-header-logo {
         height: 30px;
         width: auto;
@@ -1837,32 +1818,193 @@ body.splash-complete #app-container {
     }
 
     /* ---- FOOTER INFO (2 Columns) ---- */
-    
-    
-    
-    
-    
+    .mobile-hero-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 1.2rem 0 0.8rem;
+        margin-top: 1.2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        flex-shrink: 0;
+    }
+
+    .mobile-footer-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .mobile-footer-col-right {
+        text-align: right;
+    }
+
+    .mobile-footer-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.58rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.55;
+    }
+
+    .mobile-footer-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--text-bright);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
     /* ---- MENU BUTTON ---- */
-    
-    
-    
-    
-    
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        align-self: center;
+        margin: 0.6rem auto 2.2rem;
+        padding: 0.65rem 2rem;
+        background: transparent;
+        border: 1.5px solid var(--accent-orange);
+        border-radius: 50px;
+        color: var(--text-bright);
+        cursor: pointer;
+        flex-shrink: 0;
+        -webkit-tap-highlight-color: transparent !important;
+        -webkit-touch-callout: none !important;
+        user-select: none;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn:active {
+        background: rgba(255, 106, 0, 0.12);
+        border-color: var(--accent-orange);
+    }
+
+    .mobile-menu-hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .mobile-menu-hamburger span {
+        display: block;
+        width: 16px;
+        height: 1.5px;
+        background: var(--accent-orange);
+        border-radius: 1px;
+    }
+
+    .mobile-menu-text {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--text-bright);
+    }
+
     /* ---- MOBILE OVERLAY ---- */
-    
-    
+    .mobile-overlay {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 8000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
     /* ---- BOTTOM SHEET ---- */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    .mobile-bottom-sheet {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(8, 3, 0, 0.97);
+        border-top: 1.5px solid rgba(255, 106, 0, 0.3);
+        border-radius: 26px 26px 0 0;
+        z-index: 8500;
+        transform: translateY(100%);
+        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        padding: 0.8rem 1.8rem 3rem;
+        box-sizing: border-box;
+    }
+
+    .mobile-bottom-sheet.active {
+        transform: translateY(0);
+    }
+
+    .mobile-sheet-handle {
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 2px;
+        margin: 0.3rem auto 1.8rem;
+    }
+
+    .mobile-sheet-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-sheet-link {
+        display: flex;
+        align-items: center;
+        gap: 1.3rem;
+        padding: 1.25rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent !important;
+        user-select: none;
+        transition: background 0.15s ease;
+        border-radius: 8px;
+    }
+
+    .mobile-sheet-link:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-sheet-link * {
+        pointer-events: none;
+    }
+
+    .mobile-sheet-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--accent-orange);
+        opacity: 0.65;
+        min-width: 22px;
+    }
+
+    .mobile-sheet-label {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-bright);
+        letter-spacing: 0.05em;
+    }
+
+    .mobile-sheet-link:active {
+        background: rgba(255, 106, 0, 0.1);
+    }
+
+    .mobile-sheet-link:active .mobile-sheet-label {
+        color: var(--accent-orange);
+    }
+
     /* ---- ENTRANCE ANIMATIONS ---- */
     .mobile-hero .mobile-header {
         opacity: 0;
@@ -1880,8 +2022,16 @@ body.splash-complete #app-container {
         animation: mhSlideUp 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.1s forwards;
     }
 
-    
-    
+    .mobile-hero .mobile-hero-footer {
+        opacity: 0;
+        animation: mhFadeIn 0.35s ease 0.2s forwards;
+    }
+
+    .mobile-hero .mobile-menu-btn {
+        opacity: 0;
+        animation: mhFadeIn 0.35s ease 0.2s forwards;
+    }
+
     @keyframes mhFadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
@@ -1898,9 +2048,6 @@ body.splash-complete #app-container {
     }
 
     /* ---- MOBILE OVERRIDES FOR BRANDS & SPECIALTIES CAROUSELS (MOBILE ONLY) ---- */
-
-
-
 
     /* ---- PORTFOLIO MOBILE TITLE ---- */
     .portfolio-title-desktop {
@@ -2090,32 +2237,7 @@ body.splash-complete #app-container {
     }
 
     /* ---- MOBILE PORTFOLIO NAVIGATION ARROWS ---- */
-    .portfolio-mobile-nav {
-        display: flex !important;
-        justify-content: center;
-        align-items: center;
-        gap: 3rem;
-        padding: 1.2rem 0 0.5rem 0;
-    }
-    .portfolio-nav-arrow {
-        background: none;
-        border: 2px solid rgba(255,255,255,0.25);
-        border-radius: 50%;
-        width: 52px;
-        height: 52px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text-bright);
-        transition: all 0.3s ease;
-    }
-    .portfolio-nav-arrow:active {
-        background: var(--accent-orange);
-        border-color: var(--accent-orange);
-        transform: scale(0.92);
-    }
-
+            
     #booking {
         display: flex !important;
         flex-direction: column !important;
@@ -2123,94 +2245,13 @@ body.splash-complete #app-container {
     }
 
     /* ---- ENGINEERING FAQ STYLE ---- */
-    .faq-section {
-        display: flex !important;
-        flex-direction: column;
-        align-items: center;
-        padding: 0rem 1rem 6rem 1rem; /* Reduced top padding to 0 */
-        width: 100%;
-        box-sizing: border-box;
-    }
-    .faq-main-title {
-        font-family: 'Outfit', sans-serif;
-        font-size: 3.8rem; /* Scaled down slightly to fit INGENIERÍA Y LIDERAZGO on mobile screen */
-        font-weight: 900;
-        text-transform: uppercase;
-        color: #fff;
-        margin-top: -1.5rem; /* Pull up to eliminate blank space below close button */
-        margin-bottom: 2.5rem; /* Reduced bottom margin */
-        line-height: 1;
-        letter-spacing: -0.05em;
-        text-align: center;
-    }
-    .faq-container {
-        width: 100%;
-        max-width: 500px;
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid rgba(255,255,255,0.1);
-        margin-bottom: 4rem;
-    }
-    .faq-item {
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        padding: 1.2rem 0;
-        cursor: pointer;
-        transition: background 0.3s ease;
-    }
-    .faq-question {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        color: #fff;
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 500;
-    }
-    .faq-num {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        color: rgba(255,255,255,0.5);
-    }
-    .faq-question span:nth-child(2) {
-        flex: 1;
-        text-align: center;
-    }
-    .faq-icon {
-        font-size: 1.2rem;
-        transition: transform 0.3s ease;
-    }
-    .faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease, margin 0.4s ease;
-    }
-    .faq-item.active .faq-answer {
-        max-height: 500px;
-        margin-top: 1rem;
-    }
-    .faq-item.active .faq-icon {
-        transform: rotate(180deg);
-        color: var(--accent-orange);
-    }
-    .faq-answer p {
-        font-size: 0.9rem;
-        color: rgba(255,255,255,0.7);
-        line-height: 1.5;
-        text-align: center;
-        margin: 0;
-    }
 
     /* ---- LETS WORK TOGETHER ---- */
 
 }
 
 /* ---- HIDE MOBILE-ONLY ELEMENTS ON DESKTOP ---- */
-.mobile-project-overlay,
-.mobile-detail-panel,
-.portfolio-mobile-nav,
-.portfolio-title-mobile,
-.faq-section {
+.mobile-project-overlay, .mobile-detail-panel, .portfolio-title-mobile {
     display: none;
 }
 .portfolio-title-desktop {
@@ -2395,10 +2436,7 @@ body.splash-complete #app-container {
     #portfolio .project-card.mobile-detail-open {
         flex-grow: 3;
     }
-    #portfolio .portfolio-mobile-nav {
-        flex-shrink: 0;
-        padding: 0.8rem 0 0;
-    }
+
 }
 
 /* Landscape tablets: text and video side by side, there is no height to stack them */
@@ -2694,51 +2732,8 @@ body.splash-complete #app-container {
 
 /* Phones */
 @media (max-width: 768px) {
-    .faq-section {
-        padding-bottom: 2rem;
-    }
-    .faq-container {
-        margin-bottom: 1.8rem;
-    }
-    .faq-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.3rem 1.3rem;
-        margin-top: 0.6rem;
-    }
-    .faq-links a {
-        padding: 0.5rem 0;
-        font-size: 0.9rem;
-        color: var(--accent-orange);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
-    .lets-work-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        width: 100%;
-        text-align: center;
-    }
-    .lets-work-title {
-        height: 25vw; /* Room for the vertical stretch */
-        font-family: 'Outfit', sans-serif;
-        font-size: 12.5vw;
-        font-weight: 800;
-        line-height: 0.8;
-        letter-spacing: -0.04em;
-        color: var(--text-bright);
-        transform: scaleY(1.5);
-        transform-origin: top center;
-        margin-bottom: 5vw;
-    }
-    .lets-work-cta {
-        font-size: 1rem;
-        color: var(--accent-orange);
-    }
-    /* Contact fits on one screen */
+
+                /* Contact fits on one screen */
 }
 
 /* For people who ask their device for less motion */
@@ -2814,24 +2809,6 @@ body.splash-complete #app-container {
     }
 }
 /* Short phones */
-@media (max-width: 768px) and (max-height: 700px) {
-    .faq-item {
-        padding: 0.6rem 0;
-    }
-    .faq-question {
-        font-size: 1rem;
-        line-height: 1.3;
-    }
-    .faq-container {
-        margin-bottom: 1rem;
-    }
-    .faq-section {
-        padding-bottom: 0.5rem;
-    }
-    .lets-work-container {
-        gap: 0.4rem;
-    }
-}
 
 @media (max-width: 768px) {
     #booking {
@@ -3570,12 +3547,6 @@ body.splash-complete #app-container {
         font-size: 0.78rem;
         opacity: 1;
     }
-    /* The new service comes in from the side the finger is pulling */
-    .spec-shot.show,
-    #specialties .bento-card.open {
-        animation: spec-in 0.35s cubic-bezier(0.25, 1, 0.3, 1);
-    }
-
     .spec-hint {
         order: 4;
         display: block;
@@ -3662,39 +3633,26 @@ body.splash-complete #app-container {
     from { transform: scaleX(0); }
     to { transform: none; }
 }
-@keyframes spec-in {
-    from { opacity: 0; transform: translateX(calc(var(--spec-dir, 1) * 36px)); }
-}
 @keyframes spec-nudge {
     50% { transform: translateX(6px); }
 }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
     #specialties .spec-tabs i::before,
-    .spec-shot.show,
-    #specialties .bento-card.open,
     .spec-hint span {
         animation: none !important;
     }
 }
 
 /* ==========================================================================
-   PHONES: everything one tap away from the home screen, and projects that
-   can be swiped
+   PHONES: comfortable sizes and details
    ========================================================================== */
 #quote-text {
     -webkit-user-select: text !important; /* Some iPhones cannot type without it */
     user-select: text !important;
 }
-.mobile-nav,
-.portfolio-count {
-    display: none;
-}
 @media (max-width: 768px) {
     .mobile-hero {
         height: 100dvh;
-    }
-    .mobile-header {
-        justify-content: center;
     }
     /* The drawing takes the space that is left */
     .mobile-geo {
@@ -3716,79 +3674,13 @@ body.splash-complete #app-container {
     .mobile-hero-text {
         margin-top: 0.8rem;
     }
-    .mobile-hero-text h1 {
-        font-size: clamp(1.75rem, 8.6vw, 2.4rem);
-    }
-    .mobile-hero-text p {
-        max-width: 32ch;
-        margin: 0.7rem auto 0;
-        font-size: 1rem;
-        line-height: 1.4;
-        color: var(--text-muted);
-    }
-    .mobile-nav {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.7rem;
-        flex-shrink: 0;
-        margin: clamp(0.9rem, 2.6vh, 1.6rem) 0 clamp(1rem, 3vh, 1.8rem);
-        padding-bottom: env(safe-area-inset-bottom);
-        opacity: 0;
-        animation: mhFadeIn 0.35s ease 0.2s forwards;
-    }
-    .mobile-nav-link {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.15rem;
-        min-height: 64px;
-        box-sizing: border-box;
-        padding: 0.6rem 1rem;
-        border: 1.5px solid rgba(255, 106, 0, 0.55);
-        border-radius: 14px;
-        background: rgba(8, 3, 0, 0.45);
-        text-decoration: none;
-        transition: background-color 0.2s ease;
-    }
-    .mobile-nav-link strong {
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        line-height: 1.2;
-        color: var(--text-bright);
-    }
-    .mobile-nav-link span {
-        font-size: 0.82rem;
-        line-height: 1.25;
-        color: var(--text-muted);
-    }
-    .mobile-nav-link:active {
-        background: rgba(255, 106, 0, 0.2);
-    }
-    .mobile-nav-link:focus-visible {
-        outline: 2px solid var(--text-bright);
-        outline-offset: 3px;
-    }
-    .mobile-nav-main {
-        border-color: var(--accent-orange);
-        background: var(--accent-orange);
-    }
-    .mobile-nav-main strong,
-    .mobile-nav-main span {
-        color: var(--bg-obsidian);
-    }
-    .mobile-nav-main:active {
-        background: #ff8126;
-    }
 
     /* A close button that is easy to see and to hit */
     .panel .close-btn {
         top: 0.8rem !important;
         width: 46px;
         height: 46px;
-        border: 1.5px solid rgba(255, 106, 0, 0.5);
-        background: rgba(8, 3, 0, 0.75);
-        font-size: 1.9rem !important;
+        font-size: 2.4rem !important;
         color: var(--text-bright);
     }
     #booking .close-btn {
@@ -3843,41 +3735,11 @@ body.splash-complete #app-container {
         text-shadow: none;
         color: var(--bg-obsidian);
     }
-    #portfolio .portfolio-mobile-nav {
-        justify-content: space-between;
-        gap: 1rem;
+
     }
-    .portfolio-nav-arrow {
-        flex-shrink: 0;
-        border-color: rgba(255, 106, 0, 0.6);
-    }
-    .portfolio-count {
-        display: block;
-        margin: 0;
-        font-size: 0.85rem;
-        line-height: 1.35;
-        text-align: center;
-        color: var(--text-muted);
-    }
-    .portfolio-count strong {
-        display: block;
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.1rem;
-        color: var(--text-bright);
-    }
-    #portfolio .portfolio-grid.turn {
-        animation: spec-in 0.35s cubic-bezier(0.25, 1, 0.3, 1);
-    }
-}
 @media (max-width: 768px) and (min-height: 540px) {
     #portfolio {
         touch-action: pinch-zoom;
-    }
-}
-@media (max-width: 768px) and (max-height: 600px) {
-    .mobile-nav-link {
-        min-height: 54px;
-        padding: 0.4rem 0.8rem;
     }
 }
 @media (max-width: 768px) {
@@ -3910,20 +3772,350 @@ body.splash-complete #app-container {
     #quote-text {
         height: 4.4rem;
     }
-    #engine .faq-item {
-        padding: 0.35rem 0;
+            }
+/* Little height: the open project takes the whole space */
+
+/* ==========================================================================
+   PHONES: cards that follow the finger, dots, and the technical lead with
+   the same look as the desktop version
+   ========================================================================== */
+.portfolio-dots {
+    display: none;
+}
+@media (max-width: 768px) {
+    #specialties,
+    #portfolio {
+        overflow-x: hidden !important;
     }
-    #engine .faq-question {
-        font-size: 0.95rem !important;
-        line-height: 1.3 !important;
+    /* script.js sets --off: 0 is the visible one, 1 the next, -1 the previous */
+    .spec-shot,
+    #specialties .bento-card,
+    #specialties .bento-card:hover,
+    #portfolio .project-card,
+    #portfolio .project-card:hover {
+        transform: translate3d(calc(var(--off, 0) * (100% + 8vw)), 0, 0);
+        transition: none;
     }
-    #engine .lets-work-title {
-        font-size: 2.3rem !important;
+    .moving .spec-shot,
+    #specialties.moving .bento-card,
+    #portfolio.moving .project-card {
+        visibility: visible;
+        will-change: transform;
+    }
+    .gliding .spec-shot,
+    #specialties.gliding .bento-card,
+    #portfolio.gliding .project-card {
+        transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+
+    /* Projects: the pages share the same place, two cards each */
+    #portfolio .portfolio-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        transition: grid-template-rows 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+    #portfolio .portfolio-grid.open-1 {
+        grid-template-rows: minmax(0, 3fr) minmax(0, 1fr);
+    }
+    #portfolio .portfolio-grid.open-2 {
+        grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+    }
+    #portfolio .project-card {
+        visibility: hidden;
+        grid-area: 1 / 1;
+    }
+    #portfolio .project-card:nth-child(even) {
+        grid-area: 2 / 1;
+    }
+    #portfolio .project-card.on-page {
+        visibility: visible;
+    }
+    .portfolio-dots {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        padding-top: 0.4rem;
+    }
+    .portfolio-dots button {
+        display: grid;
+        place-items: center;
+        min-width: 34px;
+        height: 44px;
+        padding: 0 5px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+    .portfolio-dots i {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-radius: 9px;
+        background: rgba(255, 106, 0, 0.35);
+        transition: width 0.35s cubic-bezier(0.25, 1, 0.3, 1), background-color 0.35s ease;
+    }
+    .portfolio-dots button[aria-current] i {
+        width: 28px;
+        background: var(--accent-orange);
+    }
+    .portfolio-dots button:focus-visible {
+        outline: 2px solid var(--accent-orange);
+    }
+
+    /* Technical lead */
+    #engine > .panel-content {
+        min-height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+    }
+    #engine {
+        padding: 4.6rem 6% clamp(1rem, 3vh, 1.8rem) !important;
+    }
+    .leader-grid {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(0.7rem, 2vh, 1.3rem);
+    }
+    .leader-side,
+    .leader-profile {
+        display: contents;
+    }
+    #engine .panel-index,
+    .leader-side h2,
+    .leader-side .panel-lead {
+        display: none;
+    }
+    .leader-head {
+        order: 1;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 0.7rem;
+    }
+    .leader-head h3 {
+        margin: 0;
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(2.3rem, 11.6vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--text-bright);
+    }
+    .leader-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid rgba(74, 222, 128, 0.35);
+        border-radius: 99px;
+        font-size: 0.82rem;
+        color: var(--text-bright);
+    }
+    .leader-status::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ade80;
+    }
+    .leader-role {
+        order: 2;
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.4;
+        color: var(--accent-orange);
+    }
+    .leader-bio {
+        order: 3;
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+    }
+    .leader-facts {
+        order: 4;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    .leader-facts > div {
+        padding: clamp(0.5rem, 1.5vh, 0.9rem) 0.8rem clamp(0.5rem, 1.5vh, 0.9rem) 0;
+        border-bottom: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    .leader-facts > div:nth-child(even) {
+        padding-left: 1rem;
+        padding-right: 0;
+        border-left: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    .leader-facts dt {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--accent-orange);
+    }
+    .leader-facts dd {
+        margin: 0.2rem 0 0;
+        font-size: 0.82rem;
+        line-height: 1.35;
+        color: var(--text-muted);
+    }
+    .leader-stack {
+        display: none;
+    }
+    .leader-links {
+        order: 6;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.3rem 1rem;
+    }
+    .leader-links a {
+        padding: 0.6rem 0;
+        font-size: 0.92rem;
+        color: var(--text-bright);
+        text-decoration: underline;
+        text-decoration-color: rgba(255, 106, 0, 0.7);
+        text-underline-offset: 5px;
+    }
+    .leader-links .leader-cta {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 1rem;
+        border-radius: 12px;
+        background: var(--accent-orange);
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+        color: var(--bg-obsidian);
+    }
+
+    /* Home: comfortable to tap */
+    .mobile-header-link {
+        padding: 0.9rem 0;
+        font-size: 0.74rem;
+        opacity: 1;
+    }
+    .mobile-menu-btn {
+        min-height: 50px;
+        padding: 0.8rem 2.4rem;
+    }
+    .mobile-menu-text {
+        font-size: 0.82rem;
+    }
+    .mobile-sheet-link {
+        padding: 0.95rem 0.5rem;
+    }
+    .mobile-sheet-label small {
+        display: block;
+        margin-top: 0.15rem;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--text-muted);
     }
 }
-/* Little height: the open project takes the whole space */
 @media (max-width: 768px) and (max-height: 700px) {
-    #portfolio .portfolio-grid:has(.mobile-detail-open) .project-card:not(.mobile-detail-open) {
-        display: none !important;
+    #portfolio .portfolio-grid.open-1 {
+        grid-template-rows: minmax(0, 1fr) 0;
+        gap: 0 !important;
+    }
+    #portfolio .portfolio-grid.open-2 {
+        grid-template-rows: 0 minmax(0, 1fr);
+        gap: 0 !important;
+    }
+    #engine {
+        padding-top: 4rem !important;
+    }
+    .leader-bio {
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+    .leader-role {
+        font-size: 0.86rem;
+    }
+    .leader-facts dt {
+        font-size: 1.35rem;
+    }
+    .leader-facts dd {
+        font-size: 0.75rem;
+    }
+    .leader-links .leader-cta {
+        padding: 0.8rem;
+    }
+    .mobile-menu-btn {
+        margin-bottom: 1.4rem;
+    }
+}
+@media (max-width: 768px) and (max-height: 600px) {
+    .leader-head {
+        gap: 0.4rem;
+    }
+    .leader-grid {
+        gap: 0.45rem;
+    }
+    .leader-bio {
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+    .leader-links a {
+        padding: 0.35rem 0;
+        font-size: 0.82rem;
+    }
+}
+/* Wide phones and small tablets have room for the technologies too */
+@media (max-width: 768px) and (min-height: 880px) {
+    .leader-stack {
+        order: 5;
+        display: block;
+        margin: 0;
+    }
+    .leader-stack > div {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 0.8rem;
+        padding: 0.35rem 0;
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+    .leader-stack > div:nth-child(n + 3) {
+        display: none;
+    }
+    .leader-stack dt {
+        font-weight: 600;
+        color: var(--text-bright);
+    }
+    .leader-stack dd {
+        margin: 0;
+        color: var(--text-muted);
+    }
+}
+@media (max-width: 768px) and (max-height: 800px) {
+    .leader-more {
+        display: none;
+    }
+}
+@media (max-width: 420px) {
+    .leader-links {
+        gap: 0.2rem 0.5rem;
+    }
+    .leader-links a:not(.leader-cta) {
+        font-size: 0.84rem;
+    }
+}
+@media (max-width: 340px) {
+    .leader-links a:not(.leader-cta) {
+        font-size: 0.74rem;
+    }
+    .leader-status {
+        display: none;
     }
 }
