@@ -257,6 +257,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================
+       7. SPECIALTIES LIST (desktop: one row is always open)
+       ========================================== */
+    const specialtyRows = document.querySelectorAll('#specialties .bento-card');
+    specialtyRows.forEach(row => {
+        const open = () => specialtyRows.forEach(other => other.classList.toggle('open', other === row));
+        ['pointerenter', 'focus', 'click'].forEach(type => row.addEventListener(type, open));
+    });
+
+    /* ==========================================
        8. PORTFOLIO CONTROLLER (Hover Play/Pause & Mobile Expand Toggle)
        ========================================== */
     // The WhatsApp link must not toggle the card it lives in

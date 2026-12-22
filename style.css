@@ -3137,3 +3137,310 @@ body.splash-complete #app-container {
         justify-content: safe flex-end;
     }
 }
+
+/* Written in sentence case; phones keep the uppercase look */
+@media (max-width: 768px) {
+    .brand-desc {
+        text-transform: uppercase;
+    }
+}
+
+/* ==========================================================================
+   ESPECIALIDADES ON A SINGLE SCREEN (tablet and desktop)
+   Left: who we are and clients. Right: the four specialties, one always open
+   ========================================================================== */
+@media (min-width: 769px) {
+    #specialties {
+        scroll-snap-type: none;
+    }
+    #specialties > .panel-content {
+        max-width: none;
+        min-height: 100%;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: clamp(2.5rem, 6vw, 6.5rem);
+        padding: clamp(4.4rem, 11vh, 7rem) max(6%, (100% - 1400px) / 2) clamp(1.5rem, 6vh, 4rem);
+    }
+    #specialties .normal-section {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+    #specialties .panel-index {
+        margin-bottom: 1rem;
+    }
+    #specialties h2 {
+        font-size: clamp(2.2rem, 3.7vw, 3.6rem);
+        line-height: 1.05;
+        margin-bottom: 1rem;
+    }
+    #specialties .panel-lead {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        max-width: 46ch;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Clients */
+    #specialties .brands-section {
+        margin-top: auto;
+    }
+    #specialties .brands-title {
+        font-size: 0.75rem;
+        margin-bottom: 0.9rem;
+    }
+    #specialties .brands-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        border-top: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    #specialties .brand-card {
+        align-items: flex-start;
+        justify-content: flex-start;
+        min-height: 0;
+        padding: clamp(0.9rem, 2.4vh, 1.5rem) 1.5rem clamp(0.9rem, 2.4vh, 1.5rem) 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    #specialties .brand-card:nth-child(even) {
+        padding-left: 1.5rem;
+        padding-right: 0;
+        border-left: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    #specialties .brand-card::before {
+        display: none;
+    }
+    #specialties .brand-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    #specialties .brand-logo-wrapper {
+        height: 44px;
+        justify-content: flex-start;
+        margin-bottom: 0.7rem;
+    }
+    #specialties .brand-logo-wrapper img {
+        opacity: 0.85;
+    }
+    #specialties .brand-desc {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 400;
+        line-height: 1.45;
+        letter-spacing: 0;
+        text-align: left;
+        max-width: none;
+    }
+
+    /* Specialties */
+    #specialties .normal-section + .normal-section h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+        margin-bottom: 0.4rem;
+    }
+    #specialties .normal-section + .normal-section .panel-lead {
+        font-size: 0.95rem;
+        max-width: none;
+        margin-bottom: 1.2rem;
+    }
+    #specialties .bento-grid {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        border-top: 1px solid rgba(255, 106, 0, 0.2);
+    }
+    #specialties .bento-card {
+        flex: 1 0 auto;
+        height: auto;
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 24px;
+        grid-template-rows: auto 0fr;
+        align-content: center;
+        align-items: center;
+        column-gap: 1.4rem;
+        padding: clamp(0.7rem, 1.9vh, 1.3rem) 1.4rem;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 106, 0, 0.2);
+        transition: flex-grow 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+                    grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.3, 1),
+                    background-color 0.3s ease;
+    }
+    #specialties .bento-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    #specialties .bento-card::before {
+        display: none;
+    }
+    #specialties .bento-card:focus-visible {
+        outline: 2px solid var(--accent-orange);
+        outline-offset: -2px;
+    }
+    #specialties .bento-card.open {
+        flex-grow: 0.5;
+        grid-template-rows: auto 1fr;
+        background: rgba(255, 106, 0, 0.07);
+    }
+    #specialties .card-icon,
+    #specialties .bento-card:hover .card-icon {
+        width: 52px;
+        height: 52px;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 106, 0, 0.3);
+        border-radius: 10px;
+        color: var(--accent-orange);
+        transform: none;
+        filter: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    #specialties .card-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+    #specialties .bento-card.open .card-icon {
+        background: var(--accent-orange);
+        color: var(--bg-obsidian);
+    }
+    #specialties .bento-card h3 {
+        font-size: clamp(1.3rem, 2vw, 1.9rem);
+        line-height: 1.2;
+        margin: 0;
+        transition: color 0.3s ease;
+    }
+    #specialties .bento-card.open h3 {
+        color: var(--accent-orange);
+    }
+    /* Plus sign that becomes a minus */
+    #specialties .bento-card::after {
+        content: '';
+        grid-column: 3;
+        grid-row: 1;
+        width: 18px;
+        height: 18px;
+        justify-self: end;
+        background: linear-gradient(var(--accent-orange), var(--accent-orange)) center / 100% 2px no-repeat,
+                    linear-gradient(var(--accent-orange), var(--accent-orange)) center / 2px 100% no-repeat;
+        transition: background-size 0.3s ease;
+    }
+    #specialties .bento-card.open::after {
+        background-size: 100% 2px, 2px 0;
+    }
+    #specialties .card-expanded-content,
+    #specialties .bento-card:hover .card-expanded-content {
+        grid-column: 2 / -1;
+        grid-row: 2;
+        align-self: start;
+        min-height: 0;
+        max-height: none;
+        height: 100%;
+        overflow: hidden;
+        margin: 0;
+        opacity: 0;
+        transform: none;
+        transition: opacity 0.25s ease;
+    }
+    #specialties .bento-card.open .card-expanded-content {
+        opacity: 1;
+        transition: opacity 0.35s ease 0.1s;
+    }
+    #specialties .bento-card p {
+        font-size: 1rem;
+        line-height: 1.6;
+        max-width: 62ch;
+        margin: 0;
+        padding: 0.6rem 0 0.8rem;
+    }
+    #specialties .card-tech {
+        display: block;
+        font-size: 0.8rem;
+        opacity: 1;
+    }
+    #specialties .card-expand-prompt {
+        display: none;
+    }
+}
+
+/* Low screens */
+@media (min-width: 1025px) and (max-height: 700px) {
+    #specialties h2 {
+        font-size: 2.3rem;
+        margin-bottom: 0.6rem;
+    }
+    #specialties .panel-index {
+        margin-bottom: 0.6rem;
+    }
+    #specialties .panel-lead {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+    #specialties .brand-logo-wrapper {
+        height: 34px;
+        margin-bottom: 0.5rem;
+    }
+    #specialties .brand-desc {
+        font-size: 0.75rem;
+        line-height: 1.35;
+    }
+    #specialties .card-icon,
+    #specialties .bento-card:hover .card-icon {
+        width: 42px;
+        height: 42px;
+    }
+    #specialties .bento-card {
+        grid-template-columns: 42px minmax(0, 1fr) 24px;
+    }
+    #specialties .bento-card p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        padding: 0.4rem 0 0.5rem;
+    }
+}
+
+/* Tablets: one block above the other */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+    #specialties > .panel-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        row-gap: 1.8rem;
+        padding-top: 3rem;
+        padding-bottom: 1.5rem;
+    }
+    #specialties .brand-card {
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+    }
+    #specialties .bento-card {
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+    }
+}
+
+/* Small upright tablets */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) and (max-height: 1140px) {
+    #specialties > .panel-content {
+        row-gap: 1.2rem;
+        padding-top: 2rem;
+        padding-bottom: 1rem;
+    }
+    #specialties .panel-lead {
+        max-width: none;
+        margin-bottom: 1rem;
+    }
+    #specialties .card-icon,
+    #specialties .bento-card:hover .card-icon {
+        width: 42px;
+        height: 42px;
+    }
+    #specialties .bento-card {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+}
