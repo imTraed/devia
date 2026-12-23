@@ -632,10 +632,13 @@ document.addEventListener('DOMContentLoaded', () => {
         else portfolioVideos.forEach(showPoster);
     });
 
-    // Tap anywhere on a project to open or close its details
+    document.querySelector('.mobile-detail-back').addEventListener('click', closeProjectDetail);
+
+    // Tap anywhere on a project to open its details
     allProjectCards.forEach((card, i) => {
-        card.addEventListener('click', () => {
-            if (window.innerWidth > 768) return;
+        card.addEventListener('click', e => {
+            // While reading, touching the text does not close it: only "Volver" or the video do
+            if (window.innerWidth > 768 || e.target.closest('.mobile-detail-panel')) return;
             const willOpen = !card.classList.contains('mobile-detail-open');
             closeProjectDetail();
             card.classList.toggle('mobile-detail-open', willOpen);
